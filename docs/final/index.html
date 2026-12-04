@@ -52,74 +52,98 @@
   <p class="src">부산도서관 장서/대출 데이터(도서관 정보나루) 2025.12 → 2026.09 같은 책의 대출 증가분 · 등록 자료 <span id="booksN"></span>권</p>
 </section>
 
-<!-- 3. 복본 -->
+<!-- 3. 많이 사면? + 도서관은 서점이 아니다 -->
 <section class="slide" data-anim="shelves">
   <p class="eyebrow rise">그럼 인기 책을 많이 사면?</p>
   <h2 class="rise">4년 뒤, <span class="red">10권 중 9권</span>은 쉰다</h2>
   <div class="shelves" id="shelves"></div>
-  <div class="s3-bottom">
-    <p class="rise">같은 책을 3권 이상 산 인기 신간 · 이용은 <b>매년 <span id="decayRate"></span>씩</b> 줄어 <b>약 <span id="halfLife"></span>년이면 반토막</b></p>
-    <div class="example rise" id="example"></div>
+  <p class="s3-line rise">같은 책을 3권 이상 산 인기 신간 · 이용은 <b>매년 <span id="decayRate"></span>씩</b> 줄어 <b>약 <span id="halfLife"></span>년이면 반토막</b></p>
+  <div class="limits">
+    <div class="limit rise"><b>예산</b> 1년에 새로 사는 책은 전체의 <b id="buyPct"></b>뿐</div>
+    <div class="limit rise"><b>다양성</b> "유사한 주제의 소장본이 많은 자료"는 희망도서 제외</div>
+    <div class="limit rise"><b>보존</b> 지역자료 <b id="localN"></b>권 · 세금으로 산 책</div>
   </div>
-  <p class="src">출간 1년 안에 등록된 2021~2024년 출간 도서 중 복본 3권 이상 · 최근 9개월 대출 기준</p>
+  <p class="src">복본: 출간 1년 안에 등록된 2021~2024년 출간 도서 중 3권 이상 · 최근 9개월 대출 / 2025년 공공도서관 통계조사 · 부산도서관 비치희망도서 안내(2025.08)</p>
 </section>
 
-<!-- 4. 도서관의 역할 -->
-<section class="slide" data-anim="default">
-  <p class="eyebrow rise">게다가</p>
-  <h2 class="rise">도서관은 <span class="blue">서점이 아니다</span></h2>
-  <div class="cards3">
-    <div class="card rise">
-      <div class="card-icon">₩</div>
-      <h3>예산은 한정</h3>
-      <p class="card-num"><span id="buyPct"></span></p>
-      <p>1년에 새로 사는 책은 전체 장서의 이 정도뿐<br><span class="muted" id="buyDetail"></span></p>
-    </div>
-    <div class="card rise">
-      <div class="card-icon">◐</div>
-      <h3>고르게 모아야</h3>
-      <p class="quote">"유사한 주제의 소장본이<br>많은 자료"는 신청 제외</p>
-      <p>부산도서관 희망도서 실제 기준<br><span class="muted">한 분야에 몰리지 않게 수집</span></p>
-    </div>
-    <div class="card rise">
-      <div class="card-icon">⌂</div>
-      <h3>지키는 곳</h3>
-      <p class="card-num"><span id="localN"></span><small>권</small></p>
-      <p>부산 지역자료 보존<br><span class="muted">세금으로 산 책 · 작년 폐기 <span id="weedN"></span>권</span></p>
-    </div>
-  </div>
-  <p class="src">2025년 공공도서관 통계조사(2025년 실적) · 부산도서관 홈페이지 비치희망도서 안내(2025.08)</p>
-</section>
-
-<!-- 5. AI -->
+<!-- 4. AI 진단 -->
 <section class="slide" data-anim="ai">
-  <p class="eyebrow rise">그래서 데이터</p>
-  <h2 class="rise">AI가 <span class="blue">대출 흐름</span>을 읽는다</h2>
+  <p class="eyebrow rise">그래서 AI로 진단</p>
+  <h2 class="rise">AI는 <span class="blue">어떤 책이 쉴지, 몰릴지</span> 안다</h2>
   <p class="lead rise">2025년 12월 데이터만으로 <b>이후 9개월</b>을 예측하고, 실제 결과와 비교했다</p>
-  <div class="ai">
+  <div class="ai two">
     <div class="ai-card rise">
       <p class="ai-q">안 빌려질 책 찾기</p>
       <p class="ai-num"><span class="count" data-key="model.idle_precision" data-pct="1" data-dec="1">0</span><small>%</small></p>
-      <p class="ai-cap">예측한 <span id="idlePred"></span>권 중 실제로 안 빌려진 비율</p>
-      <p class="ai-act">→ 작은도서관으로 보내기</p>
+      <p class="ai-cap">AI가 '쉴 책'으로 고른 <b id="idlePred"></b>권 중<br>실제로 9개월간 안 빌려진 비율</p>
     </div>
     <div class="ai-card rise">
       <p class="ai-q">몰릴 책 찾기</p>
       <p class="ai-num"><span class="count" data-key="model.hot_pred_mean" data-dec="1">0</span><small>회</small></p>
-      <p class="ai-cap">예측 상위 300권의 실제 9개월 평균 대출<br><span class="muted">(1권짜리 책 평균 <span id="oneMean"></span>회)</span></p>
-      <p class="ai-act">→ 복본·전자책 미리 준비</p>
-    </div>
-    <div class="ai-card rise">
-      <p class="ai-q">복본 수명 계산</p>
-      <p class="ai-num"><span class="count" data-key="half_life" data-dec="1">0</span><small>년</small></p>
-      <p class="ai-cap">여러 권 산 인기 신간의<br>이용이 반으로 줄어드는 시간</p>
-      <p class="ai-act">→ 인기가 식기 전에 옮기기</p>
+      <p class="ai-cap">AI가 '몰릴 책'으로 고른 1권짜리 300권의<br>실제 9개월 평균 대출 <span class="muted">(1권짜리 평균 <span id="oneMean"></span>회)</span></p>
     </div>
   </div>
   <p class="src">머신러닝(그래디언트 부스팅) · 학습 <span id="trainN"></span>권 / 검증 <span id="testN"></span>권(같은 책은 한쪽에만) · 대출 여부 AUC <span id="aucN"></span></p>
 </section>
 
-<!-- 6. 우리 -->
+<!-- 5. AI 기반 제안 -->
+<section class="slide" data-anim="default">
+  <p class="eyebrow rise">도서관에 제안</p>
+  <h2 class="rise">AI로 <span class="blue">사고 · 돌리고 · 깨운다</span></h2>
+  <div class="props">
+    <div class="prop rise">
+      <span class="p-tag">제안 ①</span>
+      <h3>스마트 복본</h3>
+      <p class="p-now">지금: 인기 신간을 여러 권</p>
+      <p class="p-new">AI: <b>1~2권만</b> 사고, 예약이 몰리면 <b>전자책·상호대차</b>로 대응 → 인기가 식으면 <b>작은도서관으로</b></p>
+      <p class="p-num"><b id="movableN"></b>권<span>지금 9개월째 쉬고 있는 여분 복본</span></p>
+    </div>
+    <div class="prop rise">
+      <span class="p-tag">제안 ②</span>
+      <h3>'대출 중' 화면 바꾸기</h3>
+      <p class="p-now">지금: "대출중" 한 줄로 끝</p>
+      <p class="p-new">AI가 오래 기다릴 책을 알아보고 <b>예약 · 책바다 · 서점 바로대출 · 전자책</b> 버튼을 바로 보여 준다</p>
+      <p class="p-num"><b id="hotN"></b>종<span>1권뿐인데 늘 대출 중인 책</span></p>
+    </div>
+    <div class="prop rise">
+      <span class="p-tag">제안 ③</span>
+      <h3>잠든 책 깨우기</h3>
+      <p class="p-now">지금: 서가에 그대로</p>
+      <p class="p-new">AI가 고른 쉴 책을 <b>추천 서가·온라인 추천</b>으로 다시 보여 주고, 그래도 안 읽히면 기준을 공개하고 이관</p>
+      <p class="p-num"><b id="idlePred2"></b>권<span>AI가 고른 '쉴 책'</span></p>
+    </div>
+  </div>
+  <p class="src">정보나루 장서/대출 데이터 2025.12 → 2026.09 · 작은도서관 협력 82곳(2025년 공공도서관 통계조사)</p>
+</section>
+
+<!-- 6. A/B 테스트 -->
+<section class="slide" data-anim="default">
+  <p class="eyebrow rise">제안은 검증부터</p>
+  <h2 class="rise"><span class="blue">A/B 테스트</span>로 작게 시험하고, 효과가 확인되면 넓힌다</h2>
+  <div class="abs">
+    <div class="ab rise">
+      <h3>실험 1 · 잠든 책 깨우기</h3>
+      <div class="ab-arms"><div class="arm a"><b>A</b>서가에 그대로</div><div class="arm b"><b>B</b>추천 서가 + 온라인 추천</div></div>
+      <p class="ab-m"><span>측정</span>3개월 대출률 · 지금 <b id="p0"></b> → 3배가 되는지</p>
+      <p class="ab-n"><span>규모</span>그룹당 <b id="abWake"></b>권 <small>(후보 <span id="idlePred3"></span>권의 일부)</small></p>
+    </div>
+    <div class="ab rise">
+      <h3>실험 2 · '대출 중' 화면</h3>
+      <div class="ab-arms"><div class="arm a"><b>A</b>기존 화면</div><div class="arm b"><b>B</b>예약·책바다·바로대출 버튼</div></div>
+      <p class="ab-m"><span>측정</span>다른 길 신청 비율 · 책을 받기까지 걸린 날</p>
+      <p class="ab-n"><span>규모</span>이용자를 무작위로 반씩 · 4주</p>
+    </div>
+    <div class="ab rise">
+      <h3>실험 3 · 스마트 복본</h3>
+      <div class="ab-arms"><div class="arm a"><b>A</b>종이책 3권</div><div class="arm b"><b>B</b>종이책 1권 + 전자책</div></div>
+      <p class="ab-m"><span>측정</span>권당 대출 · 예약 대기 · 대출 1회당 비용</p>
+      <p class="ab-n"><span>규모</span>그룹당 인기 신간 <b id="abCopy"></b>종 · 1년</p>
+    </div>
+  </div>
+  <p class="src">필요 규모: 유의수준 5%, 검정력 80% 기준 · 기준값은 이번 데이터(쉴 책의 실제 대출률, 복본 신간의 권당 대출 분포)에서 계산</p>
+</section>
+
+<!-- 7. 우리 -->
 <section class="slide" data-anim="default">
   <p class="eyebrow rise">그럼 우리는?</p>
   <h2 class="rise">찾는 책이 없을 때 쓸 수 있는 길</h2>
@@ -134,12 +158,12 @@
   <p class="src">부산도서관 홈페이지 이용안내(도서대출·책이음·책바다·지역서점 바로대출·비치희망도서, 2025.08~12 수정) · 2025년 공공도서관 통계조사</p>
 </section>
 
-<!-- 7. 마무리 -->
+<!-- 8. 비전 -->
 <section class="slide s7" data-anim="closing">
-  <h2 class="rise">찾는 책이 없을 때,<br><span class="blue">길은 다섯 개</span> 있다</h2>
-  <p class="s7-line rise">도서관은 데이터로 책을 <b>사고 · 돌리고 · 나눈다</b><br>우리는 그 길을 <b>쓰면 된다</b></p>
+  <p class="eyebrow rise">비전</p>
+  <h2 class="rise"><span class="blue">AI가 고르고</span>, A/B로 확인하고,<br>우리는 <span class="blue">그 길을 쓴다</span></h2>
   <svg class="paths" id="paths" viewBox="0 0 1400 160" aria-hidden="true"></svg>
-  <p class="thanks rise">감사합니다</p>
+  <p class="thanks rise">찾는 책이 없을 때도, 길은 있다 · 감사합니다</p>
 </section>
 
 </main>
@@ -150,7 +174,7 @@
   <p id="notesBody"></p>
 </div>
 <nav class="controls" aria-label="슬라이드 이동">
-  <button id="prev" aria-label="이전">‹</button><span id="counter">1 / 7</span><button id="next" aria-label="다음">›</button>
+  <button id="prev" aria-label="이전">‹</button><span id="counter">1 / 8</span><button id="next" aria-label="다음">›</button>
   <button id="notesBtn" aria-label="발표 대본">대본</button>
 </nav>
 

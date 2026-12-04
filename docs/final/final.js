@@ -7,23 +7,26 @@
   const get = path => path.split('.').reduce((o, k) => o[k], F);
 
   /* ---------- 데이터 채우기 ---------- */
-  $('idlePct').textContent = pct(F.idle9);
-  $('booksN').textContent = fmt(F.books);
-  $('decayRate').textContent = pct(F.decay_rate);
-  $('halfLife').textContent = F.half_life.toFixed(1);
-  const ex = F.examples[0];
-  $('example').innerHTML = `『${ex.title}』 ${ex.copies}권<br>지금까지 권당 <span class="ex-num">${Math.round(ex.per_total)}회</span> → 최근 9개월 권당 <span class="ex-num red">${ex.per_recent.toFixed(0)}회</span>`;
-  $('buyPct').textContent = pct(F.stat.buy / F.stat.stock);
-  $('buyDetail').textContent = `${fmt(F.stat.buy)}권 / ${fmt(F.stat.stock)}권 · 자료구입비 ${(F.stat.budget_2025 / 1e8).toFixed(0)}억 원`;
-  $('localN').textContent = (F.stat.local / 10000).toFixed(0) + '만';
-  $('weedN').textContent = fmt(F.stat.weed);
-  $('idlePred').textContent = (F.model.idle_pred / 10000).toFixed(1) + '만';
-  $('oneMean').textContent = F.model.one_mean.toFixed(2);
-  $('trainN').textContent = fmt(F.model.train);
-  $('testN').textContent = fmt(F.model.test);
-  $('aucN').textContent = F.model.auc.toFixed(2);
-  $('illN').textContent = fmt(F.stat.ill_given);
-  $('illMed').textContent = fmt(F.stat.ill_median);
+  const set = (id, v) => { const el = $(id); if (el) el.textContent = v; };
+  set('idlePct', pct(F.idle9));
+  set('booksN', fmt(F.books));
+  set('decayRate', pct(F.decay_rate));
+  set('halfLife', F.half_life.toFixed(1));
+  set('buyPct', pct(F.stat.buy / F.stat.stock));
+  set('localN', (F.stat.local / 10000).toFixed(0) + '만');
+  const idleMan = (F.model.idle_pred / 10000).toFixed(1) + '만';
+  ['idlePred', 'idlePred2', 'idlePred3'].forEach(id => set(id, idleMan));
+  set('oneMean', F.model.one_mean.toFixed(2));
+  set('trainN', fmt(F.model.train));
+  set('testN', fmt(F.model.test));
+  set('aucN', F.model.auc.toFixed(2));
+  set('movableN', (F.movable / 10000).toFixed(1) + '만');
+  set('hotN', fmt(F.hot));
+  set('p0', pct(F.ab_wake.p0, 2));
+  set('abWake', fmt(F.ab_wake.n_per_group));
+  set('abCopy', fmt(F.ab_copy.n_titles_per_group));
+  set('illN', fmt(F.stat.ill_given));
+  set('illMed', fmt(F.stat.ill_median));
 
   // 1. 검색 결과 (실제로 1권뿐인데 9개월에 12번 넘게 빌려진 책 + 인기 신간)
   const titles = [['(흔한남매) 흔한게임', '최근 9개월 16회 · 1권'], ['who? special 페이커', '최근 9개월 17회 · 1권'],
@@ -109,13 +112,14 @@
 
   /* ---------- 발표 대본 (약 3분 30초) ---------- */
   const NOTES = [
-    ['0:00–0:15', '도서관에서 책을 찾다가 "대출 중"만 본 적 있으시죠? 왜 하필 내가 찾는 책만 항상 없을까요? 부산도서관 데이터로 답해 보겠습니다.'],
-    ['0:15–0:50', `부산도서관 책 60만여 권 중, 최근 9개월 동안 한 번이라도 빌려진 책은 ${pct(1 - F.idle9)}뿐입니다. 그리고 상위 10% 책이 전체 대출의 ${pct(F.top10)}를 차지했습니다. 1권뿐인데 9개월에 12번 넘게 빌려진 책도 ${F.hot}종이나 됩니다. 2주씩 빌려준다면 절반 넘게 '대출 중'이었다는 뜻이죠. 책이 없는 게 아니라, 모두가 같은 책을 찾고 있는 겁니다.`],
-    ['0:50–1:25', `그럼 인기 책을 많이 사면 되지 않을까요? 인기 신간을 3권 넘게 산 경우를 보면, 출간 1년 차엔 10권 중 ${10 - Math.round(F.decay[0].idle * 10)}권이 빌려지지만 4년 차엔 10권 중 ${Math.round(F.decay[3].idle * 10)}권이 쉽니다. 이용은 매년 ${pct(F.decay_rate)}씩 줄어 1년 남짓이면 반토막입니다. 『${ex.title}』도 지금까지 권당 ${Math.round(ex.per_total)}번 빌려졌지만 최근 9개월엔 ${ex.per_recent.toFixed(0)}번뿐입니다.`],
-    ['1:25–1:55', `게다가 도서관은 서점이 아닙니다. 1년에 새로 사는 책은 전체의 ${pct(F.stat.buy / F.stat.stock)}뿐이고, 여러 분야를 고르게 모아야 합니다. 실제로 부산도서관은 비슷한 주제의 책이 이미 많으면 희망도서도 사지 않습니다. 지역 자료를 지키는 역할도 있고, 세금으로 산 책이라 쉽게 버릴 수도 없습니다.`],
-    ['1:55–2:35', `그래서 필요한 게 데이터입니다. 작년 12월 데이터로 앞으로 9개월을 예측하는 AI 모델을 만들어 실제 결과와 비교했습니다. 안 빌려질 거라 예측한 ${(F.model.idle_pred / 10000).toFixed(0)}만 권은 ${pct(F.model.idle_precision, 1)}가 실제로 안 빌려졌고, 많이 빌려질 거라 예측한 300권은 실제로 평균 ${F.model.hot_pred_mean.toFixed(0)}번 가까이 빌려졌습니다. 쉴 책은 작은도서관으로 보내고, 몰릴 책은 복본이나 전자책으로 미리 준비할 수 있다는 뜻입니다.`],
-    ['2:35–3:15', `그럼 우리는 뭘 할 수 있을까요? 대출 중이면 예약하세요. 문자가 오면 24시간 대출기에서 찾을 수 있습니다. 책이음 회원증 하나면 부산 177개 도서관을 쓸 수 있고, 책바다를 쓰면 전국 도서관 책을 1,700원에 받아 볼 수 있습니다. 서점에서 바로 빌리는 지역서점 바로대출, 사 달라고 요청하는 희망도서도 있습니다. 특히 책바다는 작년 부산도서관에서 ${fmt(F.stat.ill_given)}권밖에 쓰이지 않았습니다. 몰라서 못 쓰는 서비스입니다.`],
-    ['3:15–3:30', '찾는 책이 없을 때, 길은 다섯 개 있습니다. 도서관은 데이터로 책을 사고, 돌리고, 나누고, 우리는 그 길을 쓰면 됩니다. 감사합니다.'],
+    ['0:00–0:12', '도서관에서 "대출 중"만 본 적 있으시죠? 왜 내가 찾는 책만 항상 없을까요? 부산도서관 데이터로 답하고, AI로 해결책을 제안하겠습니다.'],
+    ['0:12–0:37', `부산도서관 책 60만여 권 중 최근 9개월 동안 빌려진 책은 ${pct(1 - F.idle9)}뿐이고, 대출의 ${pct(F.top10)}가 상위 10% 책에 몰렸습니다. 1권뿐인데 9개월에 12번 넘게 빌려진 책도 ${F.hot}종입니다. 모두가 같은 책을 찾고 있는 거죠.`],
+    ['0:37–1:05', `그럼 많이 사면 될까요? 인기 신간을 3권 넘게 사면 4년 뒤엔 10권 중 ${Math.round(F.decay[3].idle * 10)}권이 쉽니다. 매년 ${pct(F.decay_rate)}씩 줄어 1년 남짓이면 반토막이죠. 게다가 1년에 새로 사는 책은 전체의 ${pct(F.stat.buy / F.stat.stock)}뿐이고, 도서관은 여러 분야를 고르게 모으고 지켜야 합니다.`],
+    ['1:05–1:27', `그래서 AI를 써 봤습니다. 작년 12월 데이터로 9개월 뒤를 예측했더니, 안 빌려질 거라 한 ${(F.model.idle_pred / 10000).toFixed(0)}만 권은 ${pct(F.model.idle_precision, 1)}가 맞았고, 몰릴 거라 한 300권은 실제로 평균 ${F.model.hot_pred_mean.toFixed(0)}번 가까이 빌려졌습니다.`],
+    ['1:27–2:05', `이걸로 도서관에 세 가지를 제안합니다. 첫째, 스마트 복본. 많이 사 두지 말고 1~2권만 사고, 예약이 몰리면 전자책이나 상호대차로 대응합니다. 지금 쉬고 있는 여분 복본 ${(F.movable / 10000).toFixed(0)}만 권은 작은도서관으로 보냅니다. 둘째, '대출 중' 화면을 바꿔 예약, 책바다, 서점 바로대출 버튼을 바로 보여 줍니다. 셋째, AI가 고른 잠든 책은 추천 서가로 다시 보여 줍니다.`],
+    ['2:05–2:40', `제안은 검증부터 해야 합니다. 그래서 A/B 테스트를 설계했습니다. 잠든 책 ${fmt(Math.round(F.ab_wake.n_per_group / 100) * 100)}권은 그대로 두고, 다른 ${fmt(Math.round(F.ab_wake.n_per_group / 100) * 100)}권은 추천 서가에 올려 3개월 뒤 대출률을 비교합니다. 검색 화면은 이용자를 반씩 나눠 새 버튼의 효과를 보고, 인기 신간은 종이책 3권과 1권+전자책으로 나눠 비교합니다. 작게 시험하고, 효과가 확인되면 넓힙니다.`],
+    ['2:40–3:12', `그럼 우리는요? 대출 중이면 예약하고, 책이음 회원증 하나로 부산 177개 도서관을 쓰고, 책바다로 전국 책을 1,700원에 받아 보세요. 서점 바로대출과 희망도서도 있습니다. 책바다는 작년에 ${fmt(F.stat.ill_given)}권밖에 안 쓰였습니다. 몰라서 못 쓰는 서비스예요.`],
+    ['3:12–3:25', 'AI가 고르고, A/B 테스트로 확인하고, 우리는 그 길을 쓰면 됩니다. 찾는 책이 없을 때도 길은 있습니다. 감사합니다.'],
   ];
 
   /* ---------- 내비게이션 ---------- */

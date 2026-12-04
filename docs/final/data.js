@@ -83,5 +83,17 @@ window.FINAL = {
   "hot_pred_mean": 8.733333333333333,
   "hot_pred_6plus": 0.84,
   "one_mean": 0.2852254307498349
+ },
+ "movable": 133654,
+ "movable_titles": 90913,
+ "ab_wake": {
+  "p0": 0.001724822175412884,
+  "p1": 0.0051744665262386524,
+  "n_per_group": 4534
+ },
+ "ab_copy": {
+  "mean": 1.0146557935416258,
+  "sd": 1.756282279093412,
+  "n_titles_per_group": 523
  }
 };

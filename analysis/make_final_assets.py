@@ -106,5 +106,27 @@ D['model'] = {'train': int(len(tr)), 'test': int(len(te)), 'auc': float(roc_auc_
               'hot_pred_mean': float(yt[top_idx].mean()), 'hot_pred_6plus': float((yt[top_idx] >= 6).mean()),
               'one_mean': float(yt[one].mean())}
 
+# ---- 제안 1 (스마트 복본): 같은 책 중 최근 9개월 동안 쉬고 있는 복본 (모든 권이 0회면 1권은 남김) ----
+from statistics import NormalDist
+kk = (a[a['L2'].notna() & (a.n >= 2)].groupby('key')
+        .agg(n=('y', 'size'), idle=('y', lambda v: int((v == 0).sum())), tot=('y', 'sum')))
+kk['movable'] = np.where(kk.tot == 0, kk.idle - 1, kk.idle).clip(min=0)
+D['movable'] = int(kk.movable.sum())
+D['movable_titles'] = int((kk.movable > 0).sum())
+
+# ---- A/B 테스트 필요 표본 수 (유의수준 5%, 검정력 80%) ----
+z = NormalDist().inv_cdf
+za, zb = z(0.975), z(0.8)
+p0 = (1 - D['model']['idle_precision']) * 3 / 9          # AI가 '쉴 책'으로 고른 책의 3개월 대출률(현재)
+p1 = p0 * 3                                               # 재노출로 3배가 되는지 확인
+pb = (p0 + p1) / 2
+n1 = ((za * np.sqrt(2 * pb * (1 - pb)) + zb * np.sqrt(p0 * (1 - p0) + p1 * (1 - p1))) ** 2) / (p1 - p0) ** 2
+D['ab_wake'] = {'p0': float(p0), 'p1': float(p1), 'n_per_group': int(np.ceil(n1))}
+t = new[new.pub >= 2023].groupby('key').agg(n=('y', 'size'), y=('y', 'sum'))
+per = t.y / t.n
+delta = 0.3 * per.mean()                                  # 권당 대출 30% 차이를 잡아낼 수 있는 규모
+n3 = 2 * (za + zb) ** 2 * per.var() / delta ** 2
+D['ab_copy'] = {'mean': float(per.mean()), 'sd': float(per.std()), 'n_titles_per_group': int(np.ceil(n3))}
+
 open(sys.argv[1], 'w', encoding='utf-8').write('window.FINAL = ' + json.dumps(D, ensure_ascii=False, indent=1) + ';\n')
 print(json.dumps(D, ensure_ascii=False, indent=1))
