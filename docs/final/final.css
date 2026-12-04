@@ -11,6 +11,7 @@ body { background: var(--frame); color: var(--ink); font-family: var(--sans); ov
 b { font-weight: 800; }
 .viewport { position: fixed; inset: 0; }
 .stage { position: absolute; left: 50%; top: 50%; width: 1600px; height: 900px; background: var(--bg); overflow: hidden;
+  transform: translate(-50%, -50%); transform-origin: 50% 50%;
   box-shadow: 0 20px 60px rgba(27, 31, 59, .14); }
 .slide { position: absolute; inset: 0; visibility: hidden; opacity: 0; }
 .slide.active { visibility: visible; opacity: 1; }

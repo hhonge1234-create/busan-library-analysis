@@ -1,5 +1,10 @@
 /* 기말 발표 덱 (네이비 제안서 스타일): 쏠림 → 문제 → 원인 → 제안 → A/B 검증 */
 (function () {
+  // 화면 크기에 맞춰 가운데 정렬 (다른 코드보다 먼저 실행)
+  const stageEl = document.getElementById('stage');
+  const fitStage = () => { stageEl.style.transform = `translate(-50%, -50%) scale(${Math.min(innerWidth / 1600, innerHeight / 900)})`; };
+  fitStage();
+  addEventListener('resize', fitStage);
   const F = window.FINAL;
   const $ = id => document.getElementById(id);
   const pct = (v, d = 0) => (v * 100).toFixed(d) + '%';
@@ -99,7 +104,7 @@
   const slides = [...document.querySelectorAll('.slide')];
   const stage = $('stage');
   let cur = -1, t0 = null, tick = null;
-  const fit = () => { stage.style.transform = `translate(-50%, -50%) scale(${Math.min(innerWidth / 1600, innerHeight / 900)})`; };
+  const fit = fitStage;
   function showNotes() { set('notesTitle', `${cur + 1} / ${slides.length}`); set('notesTime', NOTES[cur][0]); set('notesBody', NOTES[cur][1]); }
   function startTimer() {
     t0 = Date.now(); clearInterval(tick);
@@ -134,7 +139,6 @@
   let tx = null;
   addEventListener('touchstart', e => { tx = e.touches[0].clientX; }, { passive: true });
   addEventListener('touchend', e => { if (tx === null) return; const dx = e.changedTouches[0].clientX - tx; if (Math.abs(dx) > 50) go(cur + (dx < 0 ? 1 : -1)); tx = null; });
-  addEventListener('resize', fit);
   fit();
   const start = parseInt((location.hash || '#1').slice(1), 10) - 1;
   go(isNaN(start) ? 0 : start);
