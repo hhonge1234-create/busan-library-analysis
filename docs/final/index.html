@@ -7,7 +7,7 @@
 <meta name="description" content="부산도서관 장서·대출 데이터 분석: 대출 쏠림이 만드는 문제와 장서정책 제안, A/B 테스트 검증 계획 — 데이터리터러시의 이해 발표 (3분 30초)">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect x=%274%27 y=%276%27 width=%276%27 height=%2222%27 rx=%271%27 fill=%27%232b3990%27/%3E%3Crect x=%2712%27 y=%2710%27 width=%276%27 height=%2218%27 rx=%271%27 fill=%27%23cfd3e3%27/%3E%3Crect x=%2720%27 y=%274%27 width=%276%27 height=%2224%27 rx=%271%27 fill=%27%231a2260%27/%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
-<link rel="stylesheet" href="final.css?v=7">
+<link rel="stylesheet" href="final.css?v=8">
 </head>
 <body>
 <div class="progress"><div class="progress-bar" id="progress"></div></div>
@@ -32,18 +32,8 @@
   <div class="side"><div class="ch"><small>CHAPTER</small><b>01</b></div></div><span class="pno">분석 결과</span>
   <div class="main">
     <div class="head rise"><h2>대출은 <em>소수의 책</em>에 쏠려 있다</h2><p>부산도서관 등록 자료 <span id="booksN"></span>권 · 최근 9개월 대출 분석</p></div>
-    <div class="s2">
-      <div class="bubbles">
-        <div class="bub b1 pop"><b><span class="count" data-key="idle9" data-pct="1">0</span><small>%</small></b><span>9개월 동안<br>한 번도 안 빌려진 책</span></div>
-        <div class="bub b2 pop"><b><span class="count" data-key="top10" data-pct="1">0</span><small>%</small></b><span>상위 10% 책이<br>가져간 대출</span></div>
-      </div>
-      <div class="stack">
-        <div class="stack-row rise"><p class="lbl">책 100권<span>장서</span></p>
-          <div class="sbar"><div class="on grow" style="width:10%">10권</div><div class="off">나머지 90권</div></div></div>
-        <div class="stack-row rise"><p class="lbl">대출 100건<span>최근 9개월 · 나머지 90권의 몫은 <b id="restN"></b>건뿐</span></p>
-          <div class="sbar"><div class="on grow" id="loanBar">98건 ← 그 10권이 가져감</div><div class="off" id="loanRest">2건</div></div></div>
-        <p class="s2-msg rise">책 <em>10권</em>이 대출 <em id="loanN">98건</em>을 가져간다</p>
-      </div>
+    <div class="flowwrap rise">
+      <svg id="flowSvg" viewBox="0 0 1180 600" aria-label="책 100권과 대출 100건의 흐름"></svg>
     </div>
   </div>
   <p class="src">부산도서관 장서/대출 데이터(도서관 정보나루) 2025.12 → 2026.09, 같은 책의 대출 증가분으로 최근 9개월 대출 계산</p>
@@ -184,7 +174,7 @@
 </nav>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.2/anime.min.js"></script>
-<script src="data.js?v=7"></script>
-<script src="final.js?v=7"></script>
+<script src="data.js?v=8"></script>
+<script src="final.js?v=8"></script>
 </body>
 </html>

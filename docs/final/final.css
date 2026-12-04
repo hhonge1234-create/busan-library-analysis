@@ -254,3 +254,7 @@ b { font-weight: 800; }
 .w-num p { font-size: 15px; margin-top: 8px; }
 .cycle { margin-top: 32px; }
 .cycle span { font-size: 21px; padding: 12px 20px; }
+
+/* 챕터 1 흐름 그림 */
+.flowwrap { margin: 4px auto 0; width: 1180px; }
+.flowwrap svg { width: 100%; height: auto; display: block; overflow: visible; font-family: Pretendard, sans-serif; }

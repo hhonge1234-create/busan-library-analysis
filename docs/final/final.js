@@ -16,11 +16,6 @@
   /* ---------- 숫자 ---------- */
   const loan98 = Math.round(F.top10 * 100);
   set('booksN', fmt(F.books));
-  set('loanN', `${loan98}건`);
-  $('loanBar').style.width = loan98 + '%';
-  $('loanBar').textContent = `${loan98}건 ← 그 10권이 가져감`;
-  set('loanRest', '');
-  set('restN', 100 - loan98);
   set('hotN', fmt(F.hot));
   set('deadN', man(F.dead2y));
   set('idle4', Math.round(F.decay_cmp[3].multi_idle * 10));
@@ -39,6 +34,39 @@
   set('abCopy', fmt(F.ab_copy.n_titles_per_group));
   set('abWake', fmt(F.ab_wake.n_per_group));
   set('p0', pct(F.ab_wake.p0, 2));
+
+  /* ---------- 챕터 1: 책 100권 → 대출 100건 흐름 ---------- */
+  (function () {
+    const H = 520, T = 40, X1 = 250, X2 = 830, W = 90;
+    const topB = H * 0.10, topL = H * loan98 / 100;           // 상위 10% 책 / 그 책들의 대출
+    const idleN = Math.round(F.idle9 * 100);
+    const band = (y1a, y1b, y2a, y2b, fill, op) =>
+      `<path class="band" d="M${X1 + W},${T + y1a} C${(X1 + X2) / 2},${T + y1a} ${(X1 + X2) / 2},${T + y2a} ${X2},${T + y2a} ` +
+      `L${X2},${T + y2b} C${(X1 + X2) / 2},${T + y2b} ${(X1 + X2) / 2},${T + y1b} ${X1 + W},${T + y1b} Z" fill="${fill}" opacity="${op}"/>`;
+    let h = '';
+    h += band(0, topB, 0, topL, '#2b3990', .85);
+    h += band(topB, H, topL, H, '#cfd3e3', .9);
+    // 왼쪽: 책 100권
+    h += `<rect class="seg" x="${X1}" y="${T}" width="${W}" height="${topB}" fill="#1a2260" rx="6"/>`;
+    h += `<rect class="seg" x="${X1}" y="${T + topB + 3}" width="${W}" height="${H - topB - 3}" fill="#9aa1bd" rx="6"/>`;
+    // 오른쪽: 대출 100건
+    h += `<rect class="seg" x="${X2}" y="${T}" width="${W}" height="${topL}" fill="#1a2260" rx="6"/>`;
+    h += `<rect class="seg" x="${X2}" y="${T + topL + 3}" width="${W}" height="${Math.max(H - topL - 3, 4)}" fill="#9aa1bd" rx="3"/>`;
+    // 제목
+    h += `<text x="${X1 + W / 2}" y="22" text-anchor="middle" font-size="24" font-weight="800" fill="#1b1f3b">책 100권</text>`;
+    h += `<text x="${X2 + W / 2}" y="22" text-anchor="middle" font-size="24" font-weight="800" fill="#1b1f3b">대출 100건</text>`;
+    // 왼쪽 라벨
+    h += `<text class="lab" x="${X1 - 18}" y="${T + topB / 2 + 9}" text-anchor="end" font-size="26" font-weight="800" fill="#2b3990">인기 10권</text>`;
+    h += `<text class="lab" x="${X1 - 18}" y="${T + (topB + H) / 2 - 6}" text-anchor="end" font-size="26" font-weight="800" fill="#555b75">나머지 90권</text>`;
+    h += `<text class="lab" x="${X1 - 18}" y="${T + (topB + H) / 2 + 26}" text-anchor="end" font-size="18" font-weight="600" fill="#e2474a">그중 ${idleN}권은</text>`;
+    h += `<text class="lab" x="${X1 - 18}" y="${T + (topB + H) / 2 + 50}" text-anchor="end" font-size="18" font-weight="600" fill="#e2474a">9개월간 한 번도 안 빌려짐</text>`;
+    // 오른쪽 라벨
+    h += `<text class="lab" x="${X2 + W + 20}" y="${T + topL / 2 + 4}" font-size="64" font-weight="800" fill="#2b3990">${loan98}건</text>`;
+    h += `<text class="lab" x="${X2 + W + 22}" y="${T + topL / 2 + 40}" font-size="20" font-weight="700" fill="#555b75">인기 10권이 가져감</text>`;
+    h += `<text class="lab" x="${X2 + W + 20}" y="${T + H + 4}" font-size="26" font-weight="800" fill="#555b75">${100 - loan98}건</text>`;
+    h += `<text class="lab" x="${X2 + W + 70}" y="${T + H + 4}" font-size="18" font-weight="600" fill="#9096ad">← 나머지 90권의 몫</text>`;
+    $('flowSvg').innerHTML = h;
+  })();
 
   /* ---------- 문제 2: 부산도서관 vs 전국 ---------- */
   const P = F.peer;
@@ -87,6 +115,13 @@
     anime.set(gv, { scaleY: 0 });
     anime({ targets: gv, scaleY: 1, delay: anime.stagger(140, { start: 700 }), duration: 800, easing: 'easeOutQuart' });
     slide.querySelectorAll('.count').forEach((el, i) => countUp(el, 500 + i * 220));
+    const segs = slide.querySelectorAll('svg .seg'), bands = slide.querySelectorAll('svg .band'), labs = slide.querySelectorAll('svg .lab');
+    if (segs.length) {
+      anime.set(segs, { opacity: 0 }); anime.set(bands, { opacity: 0 }); anime.set(labs, { opacity: 0 });
+      anime({ targets: segs, opacity: 1, delay: anime.stagger(120, { start: 300 }), duration: 500, easing: 'linear' });
+      anime({ targets: bands, opacity: (el, i) => (i === 0 ? .85 : .9), delay: anime.stagger(500, { start: 900 }), duration: 900, easing: 'easeOutQuad' });
+      anime({ targets: labs, opacity: 1, delay: anime.stagger(150, { start: 1300 }), duration: 500, easing: 'linear' });
+    }
   }
   document.querySelectorAll('.grow').forEach(el => { el.style.transformOrigin = 'left'; });
   document.querySelectorAll('.grow-v').forEach(el => { el.style.transformOrigin = 'bottom'; el.style.display = 'block'; });
