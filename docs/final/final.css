@@ -258,3 +258,46 @@ b { font-weight: 800; }
 /* 챕터 1 흐름 그림 */
 .flowwrap { margin: 4px auto 0; width: 1180px; }
 .flowwrap svg { width: 100%; height: auto; display: block; overflow: visible; font-family: Pretendard, sans-serif; }
+
+/* ===== 챕터 1 도넛 ===== */
+.donuts { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; margin-top: 20px; }
+.donut { position: relative; text-align: center; }
+.donut svg { width: 400px; height: 400px; display: block; margin: 0 auto; }
+.d-center { position: absolute; left: 0; right: 0; top: 0; height: 400px; display: flex; align-items: center; justify-content: center; }
+.d-center b { font-size: 104px; font-weight: 800; letter-spacing: -.04em; color: var(--ink); }
+.d-center b small { font-size: 44px; }
+.d-cap { font-size: 28px; line-height: 1.5; color: var(--ink-2); margin-top: 18px; }
+.d-cap b { color: var(--ink); }
+.d-cap b.navy { color: var(--navy); } .d-cap b.red { color: var(--red); }
+
+/* ===== AI 카드 (챕터 4) ===== */
+.aicards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; }
+.aic { border: 1px solid var(--line); border-radius: 20px; padding: 28px 28px; display: flex; flex-direction: column; min-height: 470px; }
+.aic-top { display: flex; gap: 16px; align-items: flex-start; }
+.aic-top .no { flex: none; width: 50px; height: 50px; border-radius: 50%; background: var(--navy); color: #fff; font-size: 22px; font-weight: 800; display: flex; align-items: center; justify-content: center; }
+.aic-top h3 { font-size: 32px; font-weight: 800; color: var(--navy); }
+.aic-top p { font-size: 19px; color: var(--ink-2); margin-top: 4px; }
+.aic-top p b { color: var(--ink); }
+.aic-num { font-size: 104px; font-weight: 800; color: var(--navy); letter-spacing: -.04em; line-height: 1; margin: 34px 0 12px; }
+.aic-num small { font-size: 40px; margin-left: 4px; }
+.aic-cap { font-size: 19px; color: var(--ink-2); line-height: 1.5; }
+.aic-out { margin-top: auto; font-size: 22px; color: #fff; background: var(--navy); border-radius: 12px; padding: 14px 18px; }
+.aic-out b { color: #fff; }
+
+/* ===== 해결 (챕터 5) ===== */
+.solves { display: grid; gap: 16px; }
+.sv-h, .sv { display: grid; grid-template-columns: 250px 34px 190px 34px 1fr 250px; gap: 12px; align-items: stretch; }
+.sv-h span { font-size: 15px; font-weight: 800; color: var(--muted); letter-spacing: .04em; padding-left: 4px; }
+.sv { min-height: 128px; }
+.sv i { font-style: normal; display: flex; align-items: center; justify-content: center; font-size: 28px; color: var(--muted); font-weight: 800; }
+.sv-p { background: var(--red-l); color: #a32a2c; border-radius: 14px; padding: 16px 18px; font-size: 22px; font-weight: 800; display: flex; flex-direction: column; justify-content: center; }
+.sv-p small { font-size: 14px; font-weight: 800; color: var(--red); margin-bottom: 4px; }
+.sv-ai { background: var(--navy-l); color: var(--navy); border-radius: 14px; font-size: 22px; font-weight: 800; display: flex; align-items: center; justify-content: center; text-align: center; padding: 10px; }
+.sv-s { border: 1px solid var(--line); border-radius: 14px; padding: 16px 20px; display: flex; flex-direction: column; justify-content: center; }
+.sv-s > b { font-size: 25px; color: var(--navy); }
+.sv-s p { font-size: 18px; color: var(--ink-2); margin-top: 6px; line-height: 1.45; }
+.sv-s p b { color: var(--ink); }
+.sv-e { background: var(--navy); color: #fff; border-radius: 14px; padding: 16px 20px; font-size: 20px; line-height: 1.45; display: flex; flex-direction: column; justify-content: center; }
+.sv-e b { color: #fff; }
+
+.sv-e p { font-size: 21px; line-height: 1.5; }

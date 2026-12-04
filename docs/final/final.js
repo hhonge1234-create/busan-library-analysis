@@ -18,6 +18,7 @@
   set('booksN', fmt(F.books));
   set('hotN', fmt(F.hot));
   set('deadN', man(F.dead2y));
+  set('deadN2', man(F.dead2y));
   set('idle4', Math.round(F.decay_cmp[3].multi_idle * 10));
   set('logitN', fmt(F.logit.n));
   set('aucL', F.logit.auc.toFixed(2));
@@ -35,38 +36,17 @@
   set('abWake', fmt(F.ab_wake.n_per_group));
   set('p0', pct(F.ab_wake.p0, 2));
 
-  /* ---------- 챕터 1: 책 100권 → 대출 100건 흐름 ---------- */
-  (function () {
-    const H = 520, T = 40, X1 = 250, X2 = 830, W = 90;
-    const topB = H * 0.10, topL = H * loan98 / 100;           // 상위 10% 책 / 그 책들의 대출
-    const idleN = Math.round(F.idle9 * 100);
-    const band = (y1a, y1b, y2a, y2b, fill, op) =>
-      `<path class="band" d="M${X1 + W},${T + y1a} C${(X1 + X2) / 2},${T + y1a} ${(X1 + X2) / 2},${T + y2a} ${X2},${T + y2a} ` +
-      `L${X2},${T + y2b} C${(X1 + X2) / 2},${T + y2b} ${(X1 + X2) / 2},${T + y1b} ${X1 + W},${T + y1b} Z" fill="${fill}" opacity="${op}"/>`;
-    let h = '';
-    h += band(0, topB, 0, topL, '#2b3990', .85);
-    h += band(topB, H, topL, H, '#cfd3e3', .9);
-    // 왼쪽: 책 100권
-    h += `<rect class="seg" x="${X1}" y="${T}" width="${W}" height="${topB}" fill="#1a2260" rx="6"/>`;
-    h += `<rect class="seg" x="${X1}" y="${T + topB + 3}" width="${W}" height="${H - topB - 3}" fill="#9aa1bd" rx="6"/>`;
-    // 오른쪽: 대출 100건
-    h += `<rect class="seg" x="${X2}" y="${T}" width="${W}" height="${topL}" fill="#1a2260" rx="6"/>`;
-    h += `<rect class="seg" x="${X2}" y="${T + topL + 3}" width="${W}" height="${Math.max(H - topL - 3, 4)}" fill="#9aa1bd" rx="3"/>`;
-    // 제목
-    h += `<text x="${X1 + W / 2}" y="22" text-anchor="middle" font-size="24" font-weight="800" fill="#1b1f3b">책 100권</text>`;
-    h += `<text x="${X2 + W / 2}" y="22" text-anchor="middle" font-size="24" font-weight="800" fill="#1b1f3b">대출 100건</text>`;
-    // 왼쪽 라벨
-    h += `<text class="lab" x="${X1 - 18}" y="${T + topB / 2 + 9}" text-anchor="end" font-size="26" font-weight="800" fill="#2b3990">인기 10권</text>`;
-    h += `<text class="lab" x="${X1 - 18}" y="${T + (topB + H) / 2 - 6}" text-anchor="end" font-size="26" font-weight="800" fill="#555b75">나머지 90권</text>`;
-    h += `<text class="lab" x="${X1 - 18}" y="${T + (topB + H) / 2 + 26}" text-anchor="end" font-size="18" font-weight="600" fill="#e2474a">그중 ${idleN}권은</text>`;
-    h += `<text class="lab" x="${X1 - 18}" y="${T + (topB + H) / 2 + 50}" text-anchor="end" font-size="18" font-weight="600" fill="#e2474a">9개월간 한 번도 안 빌려짐</text>`;
-    // 오른쪽 라벨
-    h += `<text class="lab" x="${X2 + W + 20}" y="${T + topL / 2 + 4}" font-size="64" font-weight="800" fill="#2b3990">${loan98}건</text>`;
-    h += `<text class="lab" x="${X2 + W + 22}" y="${T + topL / 2 + 40}" font-size="20" font-weight="700" fill="#555b75">인기 10권이 가져감</text>`;
-    h += `<text class="lab" x="${X2 + W + 20}" y="${T + H + 4}" font-size="26" font-weight="800" fill="#555b75">${100 - loan98}건</text>`;
-    h += `<text class="lab" x="${X2 + W + 70}" y="${T + H + 4}" font-size="18" font-weight="600" fill="#9096ad">← 나머지 90권의 몫</text>`;
-    $('flowSvg').innerHTML = h;
-  })();
+  /* ---------- 챕터 1: 도넛 2개 ---------- */
+  const donut = (id, frac, color) => {
+    const r = 140, c = 2 * Math.PI * r;
+    $(id).innerHTML = `<circle cx="180" cy="180" r="${r}" fill="none" stroke="#e9ecfb" stroke-width="56"/>` +
+      `<circle class="arc" cx="180" cy="180" r="${r}" fill="none" stroke="${color}" stroke-width="56" stroke-linecap="butt" ` +
+      `stroke-dasharray="${c * frac} ${c}" data-len="${c * frac}" transform="rotate(-90 180 180)"/>`;
+  };
+  donut('donut1', F.top10, '#2b3990');
+  donut('donut2', F.idle9, '#e2474a');
+  set('loanN', loan98);
+  set('idleN', Math.round(F.idle9 * 100));
 
   /* ---------- 문제 2: 부산도서관 vs 전국 ---------- */
   const P = F.peer;
@@ -115,13 +95,10 @@
     anime.set(gv, { scaleY: 0 });
     anime({ targets: gv, scaleY: 1, delay: anime.stagger(140, { start: 700 }), duration: 800, easing: 'easeOutQuart' });
     slide.querySelectorAll('.count').forEach((el, i) => countUp(el, 500 + i * 220));
-    const segs = slide.querySelectorAll('svg .seg'), bands = slide.querySelectorAll('svg .band'), labs = slide.querySelectorAll('svg .lab');
-    if (segs.length) {
-      anime.set(segs, { opacity: 0 }); anime.set(bands, { opacity: 0 }); anime.set(labs, { opacity: 0 });
-      anime({ targets: segs, opacity: 1, delay: anime.stagger(120, { start: 300 }), duration: 500, easing: 'linear' });
-      anime({ targets: bands, opacity: (el, i) => (i === 0 ? .85 : .9), delay: anime.stagger(500, { start: 900 }), duration: 900, easing: 'easeOutQuad' });
-      anime({ targets: labs, opacity: 1, delay: anime.stagger(150, { start: 1300 }), duration: 500, easing: 'linear' });
-    }
+    slide.querySelectorAll('.arc').forEach((a, k) => {
+      const L = +a.dataset.len;
+      anime({ targets: a, strokeDasharray: [`0 ${2 * Math.PI * 140}`, `${L} ${2 * Math.PI * 140}`], duration: 1400, delay: 400 + k * 300, easing: 'easeOutCubic' });
+    });
   }
   document.querySelectorAll('.grow').forEach(el => { el.style.transformOrigin = 'left'; });
   document.querySelectorAll('.grow-v').forEach(el => { el.style.transformOrigin = 'bottom'; el.style.display = 'block'; });
@@ -129,11 +106,11 @@
   /* ---------- 발표 대본 (약 3분 20초) ---------- */
   const NOTES = [
     ['0:00–0:10', '도서관에서 찾는 책이 늘 "대출 중"이었던 경험, 있으시죠? 그 이유를 부산도서관 데이터로 찾고, 해결할 장서정책을 제안하겠습니다.'],
-    ['0:10–0:40', `부산도서관 책 60만여 권의 최근 9개월 대출을 분석했습니다. ${pct(F.idle9)}는 한 번도 빌려지지 않았고, 상위 10% 책이 대출의 ${pct(F.top10)}를 가져갔습니다. 책 100권으로 치면, 10권이 대출 ${loan98}건을 가져가는 셈입니다. 대출이 심하게 쏠려 있습니다.`],
+    ['0:10–0:40', `부산도서관 책 60만여 권의 최근 9개월 대출을 분석했습니다. 왼쪽 그래프처럼 대출 100건 중 ${loan98}건을 상위 10% 책이 가져갔고, 오른쪽처럼 책 100권 중 ${Math.round(F.idle9 * 100)}권은 9개월 동안 한 번도 빌려지지 않았습니다. 대출이 소수의 책에 심하게 쏠려 있습니다.`],
     ['0:40–1:15', `이 쏠림은 세 가지 문제를 만듭니다. 첫째, 인기 책은 늘 없습니다. 1권뿐인데 늘 대출 중인 책이 ${F.hot}종입니다. 둘째, 나머지 책은 쉽니다. 2년 넘게 안 빌려진 책이 ${(F.dead2y / 10000).toFixed(0)}만 권인데, 새 책의 ${pct(P.busan_lib['기증 비율'])}가 기증으로 들어오고 정리는 0권입니다. 셋째, 그렇다고 인기 책을 많이 사면 금방 식습니다. 4년 차엔 10권 중 ${Math.round(F.decay_cmp[3].multi_idle * 10)}권이 쉽니다.`],
     ['1:15–1:45', `회귀분석으로 다른 조건을 같게 놓고 봐도 결과는 같습니다. 1권짜리를 100이라고 하면, 같은 책을 6권 이상 가진 경우 각 권이 빌려질 가능성은 ${Math.round(OR['복본=6권+'] * 100)}, 출간 11년이 넘은 책은 ${Math.round(OR['책나이=11~20년'] * 100)}입니다. 많이 사는 것으로는 쏠림을 풀 수 없습니다.`],
-    ['1:45–2:20', `그래서 세 가지 장서정책을 제안합니다. 첫째, 쏠린 수요는 빌려서 흡수합니다. 인기 신간은 종이책 2권까지만 사고, 예약이 몰리면 전자책, 책바다, 서점 바로대출로 대응합니다. 둘째, 쏠림이 끝나면 돌립니다. 2년 차 여분 복본은 작은도서관으로 보냅니다. 지금 쉬는 여분 복본만 ${(F.movable / 10000).toFixed(0)}만 권입니다. 셋째, 쉬는 책은 관리합니다. 기증 기준을 만들고 매년 점검해, 다시 보여 주고 그래도 안 읽히면 기준을 공개하고 이관합니다.`],
-    ['2:20–3:10', `이 세 가지를 AI가 돕습니다. 첫째, 수요 예측으로 다음 달 몰릴 책을 미리 찾습니다. 실제로 AI가 고른 300권은 9개월 동안 평균 ${F.model.hot_pred_mean.toFixed(0)}번 가까이 빌려졌습니다. 이 책들은 종이책 2권과 전자책, 책바다를 미리 준비하면 됩니다. 둘째, 수명 예측으로 복본의 인기가 식는 시점을 계산합니다. 여러 권 산 인기 신간은 약 ${F.half_life.toFixed(1)}년이면 이용이 반으로 줄기 때문에, 2년 차에 재배치 목록을 자동으로 만듭니다. 셋째, 미대출 예측으로 앞으로도 안 빌려질 책을 골라 점검 목록을 만듭니다. 정확도는 ${pct(F.model.idle_precision, 1)}였고, 기증 책을 받을 때도 같은 기준을 쓸 수 있습니다. 최종 결정은 사서가 하고, 다음 데이터로 효과를 확인합니다.`],
+    ['1:45–2:25', `이 쏠림을 AI로 미리 읽을 수 있습니다. 작년 12월 데이터로 9개월 뒤를 예측해 실제와 비교했습니다. 첫째, 수요 예측. AI가 몰릴 거라 고른 300권은 실제로 평균 ${F.model.hot_pred_mean.toFixed(0)}번 가까이 빌려졌습니다. 보통 책의 30배입니다. 둘째, 수명 예측. 여러 권 산 인기 신간은 약 ${F.half_life.toFixed(1)}년이면 이용이 반으로 줄어듭니다. 셋째, 미대출 예측. 안 빌려질 거라 고른 책은 ${pct(F.model.idle_precision, 1)}가 실제로 안 빌려졌습니다. AI는 이렇게 세 가지 목록을 만들고, 결정은 사서가 합니다.`],
+    ['2:25–3:10', `이 목록으로 쏠림을 해결합니다. 첫째, 몰릴 책 목록으로 종이책은 2권까지만 사고 전자책, 책바다, 서점 바로대출을 미리 준비합니다. 기다리지 않고 바로 읽을 수 있죠. 둘째, 재배치 목록으로 2년 차 여분 복본을 작은도서관에 보냅니다. 지금 쉬는 복본 ${(F.movable / 10000).toFixed(0)}만 권이 다시 읽힙니다. 셋째, 점검 목록으로 쉬는 책을 다시 보여 주고, 그래도 안 읽히면 기준을 공개하고 이관합니다. 기증도 같은 기준으로 받습니다.`],
     ['3:10–3:20', '많이 갖는 도서관에서, 잘 순환하는 도서관으로. 감사합니다.'],
   ];
 
