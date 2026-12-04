@@ -71,8 +71,31 @@
     const cls = v === 100 ? 'base' : (v < 20 ? 'low' : '');
     return `<div class="srow"><span class="k">${k}</span><span class="track"><span class="fill grow ${cls}" style="width:${Math.max(v, 6)}%">${v}</span></span></div>`;
   }).join('');
-  $('stairCopy').innerHTML = stair([['1권', 100], ['2권', Math.round(OR['복본=2권'] * 100)], ['4~5권', Math.round(OR['복본=4~5권'] * 100)], ['6권 이상', Math.round(OR['복본=6권+'] * 100)]]);
-  $('stairAge').innerHTML = stair([['1~2년', 100], ['3~5년', Math.round(OR['책나이=3~5년'] * 100)], ['6~10년', Math.round(OR['책나이=6~10년'] * 100)], ['11~20년', Math.round(OR['책나이=11~20년'] * 100)]]);
+  set('halfLife2', F.half_life.toFixed(1));
+  set('or6', Math.round(OR['복본=6권+'] * 100));
+  set('buyPct', pct(F.stat.buy / F.stat.stock));
+  set('illN', fmt(F.stat.ill_given));
+  set('illMed', fmt(F.stat.ill_median));
+  set('hotMean2', F.model.hot_pred_mean.toFixed(1));
+  set('aucM', F.model.auc.toFixed(2));
+
+  /* ---------- 05: 연결 그림 (AI 예측을 중심으로 이어진 부산 도서관) ---------- */
+  (function () {
+    const cx = 280, cy = 260; let h = '';
+    for (let k = 0; k < 64; k++) {                         // 도서관 점들 (책이음 177곳을 상징)
+      const ang = k / 64 * Math.PI * 2, rr = 205 + (k % 3) * 14;
+      h += `<circle class="dot" cx="${cx + rr * Math.cos(ang)}" cy="${cy + rr * Math.sin(ang)}" r="5" fill="#cfd3e3"/>`;
+    }
+    const nodes = [[cx, 62, '부산도서관', '#1a2260'], [78, cy, '공공도서관 58', '#2b3990'], [482, cy, '작은도서관 119', '#2b3990'], [cx, 458, '전자책 · 책바다', '#4b5bd1']];
+    nodes.forEach(([x, y]) => { h += `<line class="link" x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="#2b3990" stroke-width="5" stroke-linecap="round"/>`; });
+    h += `<circle class="hub" cx="${cx}" cy="${cy}" r="78" fill="#2b3990"/><text x="${cx}" y="${cy - 4}" text-anchor="middle" font-size="30" font-weight="800" fill="#fff">AI 예측</text>` +
+         `<text x="${cx}" y="${cy + 28}" text-anchor="middle" font-size="14" font-weight="600" fill="#c5cbf6">무엇이 · 어디서 · 언제</text>`;
+    nodes.forEach(([x, y, t, c]) => {
+      const w = t.length * 17 + 40;
+      h += `<g class="node"><rect x="${x - w / 2}" y="${y - 26}" width="${w}" height="52" rx="26" fill="${c}"/><text x="${x}" y="${y + 7}" text-anchor="middle" font-size="20" font-weight="800" fill="#fff">${t}</text></g>`;
+    });
+    $('netSvg').innerHTML = h;
+  })();
 
   /* ---------- 애니메이션 ---------- */
   function countUp(el, delay) {
@@ -95,6 +118,13 @@
     anime.set(gv, { scaleY: 0 });
     anime({ targets: gv, scaleY: 1, delay: anime.stagger(140, { start: 700 }), duration: 800, easing: 'easeOutQuart' });
     slide.querySelectorAll('.count').forEach((el, i) => countUp(el, 500 + i * 220));
+    if (slide.dataset.anim === 'net') {
+      const links = slide.querySelectorAll('.link');
+      links.forEach((l, k) => { const L = Math.hypot(l.x2.baseVal.value - l.x1.baseVal.value, l.y2.baseVal.value - l.y1.baseVal.value);
+        l.style.strokeDasharray = L; anime({ targets: l, strokeDashoffset: [L, 0], duration: 700, delay: 600 + k * 200, easing: 'easeOutQuad' }); });
+      anime({ targets: slide.querySelectorAll('.dot'), opacity: [0, 1], delay: anime.stagger(12, { start: 200 }), duration: 300, easing: 'linear' });
+      anime({ targets: slide.querySelectorAll('.node, .hub'), opacity: [0, 1], delay: anime.stagger(150, { start: 400 }), duration: 500, easing: 'linear' });
+    }
     slide.querySelectorAll('.arc').forEach((a, k) => {
       const L = +a.dataset.len;
       anime({ targets: a, strokeDasharray: [`0 ${2 * Math.PI * 140}`, `${L} ${2 * Math.PI * 140}`], duration: 1400, delay: 400 + k * 300, easing: 'easeOutCubic' });
@@ -105,13 +135,13 @@
 
   /* ---------- 발표 대본 (약 3분 20초) ---------- */
   const NOTES = [
-    ['0:00–0:10', '도서관에서 찾는 책이 늘 "대출 중"이었던 경험, 있으시죠? 그 이유를 부산도서관 데이터로 찾고, 해결할 장서정책을 제안하겠습니다.'],
-    ['0:10–0:40', `부산도서관 책 60만여 권의 최근 9개월 대출을 분석했습니다. 왼쪽 그래프처럼 대출 100건 중 ${loan98}건을 상위 10% 책이 가져갔고, 오른쪽처럼 책 100권 중 ${Math.round(F.idle9 * 100)}권은 9개월 동안 한 번도 빌려지지 않았습니다. 대출이 소수의 책에 심하게 쏠려 있습니다.`],
-    ['0:40–1:15', `이 쏠림은 세 가지 문제를 만듭니다. 첫째, 인기 책은 늘 없습니다. 1권뿐인데 늘 대출 중인 책이 ${F.hot}종입니다. 둘째, 나머지 책은 쉽니다. 2년 넘게 안 빌려진 책이 ${(F.dead2y / 10000).toFixed(0)}만 권인데, 새 책의 ${pct(P.busan_lib['기증 비율'])}가 기증으로 들어오고 정리는 0권입니다. 셋째, 그렇다고 인기 책을 많이 사면 금방 식습니다. 4년 차엔 10권 중 ${Math.round(F.decay_cmp[3].multi_idle * 10)}권이 쉽니다.`],
-    ['1:15–1:45', `회귀분석으로 다른 조건을 같게 놓고 봐도 결과는 같습니다. 1권짜리를 100이라고 하면, 같은 책을 6권 이상 가진 경우 각 권이 빌려질 가능성은 ${Math.round(OR['복본=6권+'] * 100)}, 출간 11년이 넘은 책은 ${Math.round(OR['책나이=11~20년'] * 100)}입니다. 많이 사는 것으로는 쏠림을 풀 수 없습니다.`],
-    ['1:45–2:25', `이 쏠림을 AI로 미리 읽을 수 있습니다. 작년 12월 데이터로 9개월 뒤를 예측해 실제와 비교했습니다. 첫째, 수요 예측. AI가 몰릴 거라 고른 300권은 실제로 평균 ${F.model.hot_pred_mean.toFixed(0)}번 가까이 빌려졌습니다. 보통 책의 30배입니다. 둘째, 수명 예측. 여러 권 산 인기 신간은 약 ${F.half_life.toFixed(1)}년이면 이용이 반으로 줄어듭니다. 셋째, 미대출 예측. 안 빌려질 거라 고른 책은 ${pct(F.model.idle_precision, 1)}가 실제로 안 빌려졌습니다. AI는 이렇게 세 가지 목록을 만들고, 결정은 사서가 합니다.`],
-    ['2:25–3:10', `이 목록으로 쏠림을 해결합니다. 첫째, 몰릴 책 목록으로 종이책은 2권까지만 사고 전자책, 책바다, 서점 바로대출을 미리 준비합니다. 기다리지 않고 바로 읽을 수 있죠. 둘째, 재배치 목록으로 2년 차 여분 복본을 작은도서관에 보냅니다. 지금 쉬는 복본 ${(F.movable / 10000).toFixed(0)}만 권이 다시 읽힙니다. 셋째, 점검 목록으로 쉬는 책을 다시 보여 주고, 그래도 안 읽히면 기준을 공개하고 이관합니다. 기증도 같은 기준으로 받습니다.`],
-    ['3:10–3:20', '많이 갖는 도서관에서, 잘 순환하는 도서관으로. 감사합니다.'],
+    ['0:00–0:10', '도서관에서 찾는 책이 늘 "대출 중"이었던 경험, 있으시죠? 부산도서관 데이터로 책이 실제로 어떻게 빌려지는지 보고, 해결 방법을 제안하겠습니다.'],
+    ['0:10–0:35', `부산도서관 책 60만여 권의 최근 9개월 대출을 보면, 대출 100건 중 ${loan98}건을 상위 10% 책이 가져갔고, 책 100권 중 ${Math.round(F.idle9 * 100)}권은 한 번도 빌려지지 않았습니다. 대출이 소수의 책에 몰려 있습니다.`],
+    ['0:35–1:05', `이 쏠림 때문에 세 가지 문제가 생깁니다. 인기 책은 늘 없습니다. 1권뿐인데 늘 대출 중인 책이 ${F.hot}종입니다. 그렇다고 많이 사면 금방 식어서, 4년 차엔 10권 중 ${Math.round(F.decay_cmp[3].multi_idle * 10)}권이 쉽니다. 그리고 나머지 책은 쉽니다. 2년 넘게 안 빌려진 책이 ${(F.dead2y / 10000).toFixed(0)}만 권입니다.`],
+    ['1:05–1:45', `그동안 이 문제를 풀기 어려웠던 이유는 네 가지입니다. 첫째, 인기가 너무 짧습니다. ${F.half_life.toFixed(1)}년이면 반으로 줄어드는데, 희망도서는 비치까지 2~3주가 걸립니다. 둘째, 많이 사도 소용없습니다. 같은 책을 6권 이상 가지면 각 권이 빌려질 가능성은 1권짜리의 100분의 ${Math.round(OR['복본=6권+'] * 100)}입니다. 셋째, 도서관마다 따로 움직입니다. 부산도서관이 다른 도서관에 빌려준 책은 1년에 ${fmt(F.stat.ill_given)}권으로, 전국 중앙값의 9분의 1입니다. 넷째, 공개 데이터는 누적값이라 지금 무엇이 몰리는지 바로 보이지 않습니다.`],
+    ['1:45–2:20', `그래서 AI로 수요를 미리 봤습니다. 작년 12월 데이터로 9개월 뒤를 예측해 실제와 비교했더니, 몰릴 거라 고른 300권은 실제로 평균 ${F.model.hot_pred_mean.toFixed(0)}번 가까이 빌려졌고, 안 빌려질 거라 고른 책은 ${pct(F.model.idle_precision, 1)}가 맞았습니다. 인기가 식는 시점도 계산할 수 있습니다.`],
+    ['2:20–3:10', `이 예측으로 도서관을 연결하고 책을 나눕니다. 부산 도서관 177곳은 이미 책이음으로 이어져 있습니다. 첫째, 몰릴 책은 도서관마다 따로 사지 않고 부산 전체 수요만큼만 종이책과 전자책으로 삽니다. 둘째, 수요가 예측된 도서관으로 미리 보냅니다. 셋째, 책이 없는 도서관은 책이음과 책바다로 바로 이어 줍니다. 넷째, 인기가 식으면 작은도서관으로 옮깁니다. 지금 쉬는 여분 복본만 ${(F.movable / 10000).toFixed(0)}만 권입니다. 그러면 기다림도, 중복 구입도, 쉬는 책도 줄어듭니다.`],
+    ['3:10–3:20', '따로 사는 도서관에서, 함께 돌리는 도서관으로. 감사합니다.'],
   ];
 
   /* ---------- 내비게이션 ---------- */

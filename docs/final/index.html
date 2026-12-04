@@ -7,7 +7,7 @@
 <meta name="description" content="부산도서관 장서·대출 데이터 분석: 대출 쏠림이 만드는 문제와 장서정책 제안, A/B 테스트 검증 계획 — 데이터리터러시의 이해 발표 (3분 30초)">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect x=%274%27 y=%276%27 width=%276%27 height=%2222%27 rx=%271%27 fill=%27%232b3990%27/%3E%3Crect x=%2712%27 y=%2710%27 width=%276%27 height=%2218%27 rx=%271%27 fill=%27%23cfd3e3%27/%3E%3Crect x=%2720%27 y=%274%27 width=%276%27 height=%2224%27 rx=%271%27 fill=%27%231a2260%27/%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
-<link rel="stylesheet" href="final.css?v=10">
+<link rel="stylesheet" href="final.css?v=12">
 </head>
 <body>
 <div class="progress"><div class="progress-bar" id="progress"></div></div>
@@ -82,26 +82,34 @@
   <p class="src">문제 3: 출간 1년 안에 등록된 2021~2024년 출간 도서 중 같은 책 3권 이상, 권당 최근 9개월 대출 · 문제 2 비교: 2025년 공공도서관 통계조사(문화체육관광부)</p>
 </section>
 
-<!-- 4. 원인 -->
+<!-- 4. 왜 어려웠나 -->
 <section class="slide" data-anim="default">
-  <div class="side"><div class="ch"><small>CHAPTER</small><b>03</b></div></div><span class="pno">원인 분석</span>
+  <div class="side"><div class="ch"><small>CHAPTER</small><b>03</b></div></div>
   <div class="main">
-    <div class="head rise"><h2>같은 책이 많을수록, 오래될수록 <em>각 권은 쉰다</em></h2>
-      <p>로지스틱 회귀 · 주제·이용대상·등록연도를 같게 놓고 비교 · 기준을 100으로 둔 '빌려질 가능성'</p></div>
-    <div class="s4">
-      <div class="stair rise"><h3>같은 책을 몇 권 가졌나</h3><p class="sub">1권짜리 = 100</p><div id="stairCopy"></div></div>
-      <div class="stair rise"><h3>출간된 지 얼마나 됐나</h3><p class="sub">출간 1~2년 = 100</p><div id="stairAge"></div></div>
-      <p class="s4-msg rise">→ 인기 책을 많이 사는 것으로는 쏠림을 풀 수 없다</p>
+    <div class="head rise"><h2>왜 지금까지 <em>해결하기 어려웠나</em></h2></div>
+    <div class="hards">
+      <div class="hard rise"><span class="h-no">1</span><div><h3>인기가 너무 짧다</h3>
+        <p class="h-big"><span id="halfLife2"></span><small>년</small></p>
+        <p>여러 권 산 인기 신간은 이 기간이면 이용이 반으로 줄어든다. 희망도서는 비치까지 <b>2~3주</b>, 들여오는 사이 인기가 식기 시작한다</p></div></div>
+      <div class="hard rise"><span class="h-no">2</span><div><h3>많이 사도 소용없다</h3>
+        <p class="h-big"><span id="or6"></span><small>/ 100</small></p>
+        <p>같은 책을 6권 이상 가지면 각 권이 빌려질 가능성 <span class="muted">(1권짜리 = 100, 회귀분석)</span>. 새로 사는 책은 매년 장서의 <b id="buyPct"></b>뿐이다</p></div></div>
+      <div class="hard rise"><span class="h-no">3</span><div><h3>도서관마다 따로 움직인다</h3>
+        <p class="h-big"><span id="illN"></span><small>권</small></p>
+        <p>부산도서관이 1년간 다른 도서관에 빌려준 책 <span class="muted">(전국 중앙값 <span id="illMed"></span>권)</span>. 같은 책을 도서관마다 <b>각자 사고, 각자 쌓는다</b></p></div></div>
+      <div class="hard rise"><span class="h-no">4</span><div><h3>지금 수요가 안 보인다</h3>
+        <p class="h-big">누적값</p>
+        <p>공개 대출 데이터는 '지금까지 몇 번'만 알려 준다. <b>지금 어디서 무엇이 몰리는지</b>는 두 시점을 비교·분석해야 보인다</p></div></div>
     </div>
   </div>
-  <p class="src">로지스틱 회귀 오즈비 × 100 · 2024년 이전 등록 장서 <span id="logitN"></span>권 · 모델 판별력 AUC <span id="aucL"></span></p>
+  <p class="src">반감기: 복본 3권 이상 인기 신간의 권당 대출 감소 · 6권 이상: 로지스틱 회귀 오즈비 × 100 · 상호대차: 2025년 공공도서관 통계조사 · 희망도서: 부산도서관 이용안내</p>
 </section>
 
 <!-- 5. AI가 돕는 방법 -->
 <section class="slide" data-anim="default">
   <div class="side"><div class="ch"><small>CHAPTER</small><b>04</b></div></div>
   <div class="main">
-    <div class="head rise"><h2><em>AI</em>가 쏠림을 미리 읽는다</h2><p>2025년 12월 데이터만으로 이후 9개월을 예측하고, 실제 결과와 비교해 검증했다</p></div>
+    <div class="head rise"><h2><em>AI</em>가 수요를 미리 본다</h2><p>2025년 12월 데이터만으로 이후 9개월을 예측하고, 실제 결과와 비교해 검증했다</p></div>
     <div class="aicards">
       <div class="aic rise">
         <div class="aic-top"><span class="no">1</span><div><h3>수요 예측</h3><p>다음 달 <b>몰릴 책</b>을 미리 찾는다</p></div></div>
@@ -129,34 +137,28 @@
   <p class="src">머신러닝(그래디언트 부스팅) · 학습 <span id="trainN"></span>권 / 검증 <span id="testN"></span>권(같은 책은 한쪽에만) · 예측 오차: 단순 계산 <span id="maeN"></span>회 → AI <span id="maeM"></span>회</p>
 </section>
 
-<!-- 6. 해결 -->
-<section class="slide" data-anim="default">
+<!-- 6. 연결과 예측 분배 -->
+<section class="slide" data-anim="net">
   <div class="side"><div class="ch"><small>CHAPTER</small><b>05</b></div></div>
   <div class="main">
-    <div class="head rise"><h2>AI 목록으로 <em>쏠림을 해결</em>한다</h2><p>부산도서관 장서정책 제안</p></div>
-    <div class="solves">
-      <div class="sv-h rise"><span>문제</span><span></span><span>AI 목록</span><span></span><span>해결 (장서정책)</span><span>기대 효과</span></div>
-      <div class="sv rise">
-        <div class="sv-p"><small>문제 1</small>인기 책은 늘 없다</div><i>→</i>
-        <div class="sv-ai">몰릴 책 목록</div><i>→</i>
-        <div class="sv-s"><b>빌려서 흡수</b><p>종이책은 2권까지, 나머지는 <b>전자책 · 책바다 · 지역서점 바로대출</b>로 미리 준비</p></div>
-        <div class="sv-e"><p>기다리지 않고<br><b>바로 읽는다</b></p></div>
-      </div>
-      <div class="sv rise">
-        <div class="sv-p"><small>문제 3</small>많이 사면 금방 식는다</div><i>→</i>
-        <div class="sv-ai">재배치 목록</div><i>→</i>
-        <div class="sv-s"><b>끝나면 돌리기</b><p>2년 차 여분 복본을 <b>작은도서관</b>(협력 82곳)으로</p></div>
-        <div class="sv-e"><p>쉬는 복본 <b id="movableN"></b>권이<br><b>다시 읽힌다</b></p></div>
-      </div>
-      <div class="sv rise">
-        <div class="sv-p"><small>문제 2</small>나머지 책은 쉰다</div><i>→</i>
-        <div class="sv-ai">점검 목록</div><i>→</i>
-        <div class="sv-s"><b>쉬는 책 관리</b><p>추천 서가로 다시 보여 주고, 그래도 0회면 이관 · <b>기증 수용 기준</b> · 기준 공개</p></div>
-        <div class="sv-e"><p>쉬는 책 <b id="deadN2"></b>권을<br><b>투명하게 정리</b></p></div>
+    <div class="head rise"><h2>도서관을 <em>연결</em>하고, AI 예측으로 <em>나눈다</em></h2>
+      <p>부산 도서관 177곳(공공 58 + 작은도서관 119)은 이미 책이음 회원증 하나로 이어져 있다</p></div>
+    <div class="net">
+      <svg id="netSvg" viewBox="0 0 560 520" aria-label="AI 예측을 중심으로 연결된 부산 도서관"></svg>
+      <div class="steps">
+        <div class="step rise"><span class="s-no">1</span><div><h3>예측 구입</h3><p>몰릴 책은 <b>부산 전체 수요만큼만</b> 종이책 + 전자책으로 산다</p></div>
+          <span class="s-ev">AI 예측 300권 실제 <b id="hotMean2"></b>회</span></div>
+        <div class="step rise"><span class="s-no">2</span><div><h3>예측 분배</h3><p>수요가 예측된 <b>도서관으로 미리</b> 보낸다</p></div>
+          <span class="s-ev">빌려질지 예측 정확도 AUC <b id="aucM"></b></span></div>
+        <div class="step rise"><span class="s-no">3</span><div><h3>연결 대출</h3><p>없는 도서관은 <b>책이음 · 책바다</b>로 바로 이어 준다</p></div>
+          <span class="s-ev">책바다 1건 1,700원</span></div>
+        <div class="step rise"><span class="s-no">4</span><div><h3>다시 분배</h3><p>인기가 식으면 <b>작은도서관</b>(협력 82곳)으로 옮긴다</p></div>
+          <span class="s-ev">쉬는 여분 복본 <b id="movableN"></b>권</span></div>
       </div>
     </div>
+    <div class="effects rise"><span>기다림 ↓</span><span>같은 책 중복 구입 ↓</span><span>쉬는 책 ↓</span><span class="hl">한 권이 여러 도서관에서 읽힌다</span></div>
   </div>
-  <p class="src">작은도서관 협력 수: 2025년 공공도서관 통계조사 · 여분 복본: 같은 책 중 최근 9개월 대출 0회인 권(모든 권이 0회면 1권은 남김) · 쉬는 책: 2년 이상 보유·대출 0회</p>
+  <p class="src">도서관 수: 부산도서관 책이음 안내(2025.12) · 작은도서관 협력: 2025년 공공도서관 통계조사 · 책바다 비용: 부산도서관 이용안내(본인 부담)</p>
 </section>
 
 <!-- 7. 마무리 -->
@@ -164,8 +166,8 @@
   <div class="lines"></div>
   <div class="in">
     <small class="rise">VISION</small>
-    <h2 class="rise">많이 갖는 도서관에서,<br><em>잘 순환하는</em> 도서관으로</h2>
-    <div class="kw rise"><span>빌리고</span><span>돌리고</span><span>관리하고</span><span>AI가 돕는다</span></div>
+    <h2 class="rise">따로 사는 도서관에서,<br><em>함께 돌리는</em> 도서관으로</h2>
+    <div class="kw rise"><span>AI 예측</span><span>도서관 연결</span><span>예측 분배</span></div>
   </div>
   <p class="thx rise">감사합니다 · 데이터리터러시의 이해 · 홍현아</p>
 </section>
@@ -183,7 +185,7 @@
 </nav>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.2/anime.min.js"></script>
-<script src="data.js?v=10"></script>
-<script src="final.js?v=10"></script>
+<script src="data.js?v=12"></script>
+<script src="final.js?v=12"></script>
 </body>
 </html>

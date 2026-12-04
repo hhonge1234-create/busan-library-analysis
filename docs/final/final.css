@@ -301,3 +301,27 @@ b { font-weight: 800; }
 .sv-e b { color: #fff; }
 
 .sv-e p { font-size: 21px; line-height: 1.5; }
+
+/* ===== 03 왜 어려웠나 ===== */
+.hards { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+.hard { display: grid; grid-template-columns: 56px 1fr; gap: 18px; border: 1px solid var(--line); border-radius: 18px; padding: 22px 26px; min-height: 270px; }
+.h-no { width: 52px; height: 52px; border-radius: 50%; background: var(--red); color: #fff; font-size: 24px; font-weight: 800; display: flex; align-items: center; justify-content: center; }
+.hard h3 { font-size: 28px; font-weight: 800; }
+.h-big { font-size: 64px; font-weight: 800; color: var(--navy); letter-spacing: -.03em; line-height: 1.1; margin: 8px 0 8px; }
+.h-big small { font-size: 26px; margin-left: 6px; color: var(--ink-2); }
+.hard p:last-child { font-size: 19px; line-height: 1.55; color: var(--ink-2); }
+.hard p:last-child b { color: var(--ink); }
+/* ===== 05 연결과 예측 분배 ===== */
+.net { display: grid; grid-template-columns: 540px 1fr; gap: 34px; align-items: center; }
+.net svg { width: 540px; height: auto; display: block; font-family: Pretendard, sans-serif; overflow: visible; }
+.steps { display: grid; gap: 14px; }
+.step { display: grid; grid-template-columns: 48px 1fr 240px; gap: 16px; align-items: center; border: 1px solid var(--line); border-radius: 16px; padding: 16px 20px; }
+.s-no { width: 44px; height: 44px; border-radius: 50%; background: var(--navy); color: #fff; font-size: 20px; font-weight: 800; display: flex; align-items: center; justify-content: center; }
+.step h3 { font-size: 25px; font-weight: 800; color: var(--navy); }
+.step p { font-size: 18px; color: var(--ink-2); margin-top: 2px; line-height: 1.4; }
+.step p b { color: var(--ink); }
+.s-ev { font-size: 15px; color: var(--ink-2); background: var(--navy-xl); border-radius: 10px; padding: 10px 12px; line-height: 1.4; }
+.s-ev b { color: var(--navy); font-size: 18px; }
+.effects { margin-top: 20px; display: flex; justify-content: center; gap: 12px; }
+.effects span { font-size: 21px; font-weight: 800; padding: 12px 22px; border-radius: 999px; background: var(--navy-xl); color: var(--navy); }
+.effects span.hl { background: var(--navy); color: #fff; }
