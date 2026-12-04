@@ -128,5 +128,71 @@ delta = 0.3 * per.mean()                                  # 권당 대출 30% �
 n3 = 2 * (za + zb) ** 2 * per.var() / delta ** 2
 D['ab_copy'] = {'mean': float(per.mean()), 'sd': float(per.std()), 'n_titles_per_group': int(np.ceil(n3))}
 
+# ---- 문제 ②: 2년 이상 보유했는데 한 번도 대출되지 않은 장서 (2025년 12월 기준) ----
+D['dead2y'] = int(((a.months >= 24) & (a.L == 0)).sum())
+
+# ---- 표 1: 최근 9개월 대출 횟수 구간별 장서 vs 대출 비중 ----
+bins = [-1, 0, 1, 2, 5, 10, 1000]
+labels = ['0회', '1회', '2회', '3~5회', '6~10회', '11회+']
+band = pd.cut(a['y'], bins=bins, labels=labels)
+bt = a.groupby(band, observed=False)['y'].agg(['size', 'sum'])
+D['bands'] = [{'band': k, 'stock': float(r['size'] / N), 'loan': float(r['sum'] / a['y'].sum())} for k, r in bt.iterrows()]
+
+# ---- 표 2: 복본 감쇠 — 같은 조건의 신간, 3권 이상 vs 1권 ----
+base_new = a[(a.reg.dt.year - a.pub).between(0, 1) & (a.reg.dt.year <= 2024) & a.pub.between(2021, 2024) & a['L2'].notna()]
+D['decay_cmp'] = []
+for age in [1, 2, 3, 4]:
+    row = {'age': age}
+    for lab, sub in [('multi', base_new[base_new.n >= 3]), ('single', base_new[base_new.n == 1])]:
+        s_ = sub[(2025 - sub.pub) == age]['y']
+        row[lab + '_per'] = float(s_.mean())
+        row[lab + '_idle'] = float((s_ == 0).mean())
+    D['decay_cmp'].append(row)
+
+# ---- 표 3: 부산도서관 vs 부산·전국 중앙값 ----
+def kpi(df_):
+    nv_ = lambda c: pd.to_numeric(df_[c], errors='coerce')
+    stock_ = nv_('국내서_합계') + nv_('국외서_합계')
+    loan_ = nv_('인쇄자료대출_어린이_합계') + nv_('인쇄자료대출_청소년_합계') + nv_('인쇄자료대출_성인_합계')
+    return pd.DataFrame({'기증 비율': nv_('연간증가자료_도서자료_기증') / (nv_('연간증가자료_도서자료_구입') + nv_('연간증가자료_도서자료_기증')),
+                         '제적률': nv_('연간제적자료_도서자료') / stock_, '상호대차 제공': nv_('상호대차의뢰 및 제공책수_제공'),
+                         '장서 회전율': loan_ / stock_, 'ok': (stock_ > 0) & (loan_ > 0), '지역': df_['지역'],
+                         '이름': df_['도서관명'].astype(str).str.replace(' ', '')})
+K = kpi(st)
+K = K[K.ok]
+me = K[K['이름'] == '부산도서관'].iloc[0]
+cols3 = ['장서 회전율', '기증 비율', '제적률', '상호대차 제공']
+D['peer'] = {'busan_lib': {c: float(me[c]) for c in cols3},
+             'busan_med': {c: float(K[K['지역'] == '부산'][c].median()) for c in cols3},
+             'nat_med': {c: float(K[c].median()) for c in cols3}}
+
+# ---- 표 4: 로지스틱 회귀 (최근 9개월에 한 번이라도 빌려졌나) ----
+from sklearn.linear_model import LogisticRegression
+r_ = a[(a.reg.dt.year <= 2024) & a.pub.notna() & a['L2'].notna()].copy()
+r_['책나이'] = pd.cut(2025 - r_.pub, [0, 2, 5, 10, 20, 200], labels=['1~2년', '3~5년', '6~10년', '11~20년', '21년+']).astype(str)
+r_['복본'] = pd.cut(r_.n, [0, 1, 2, 3, 5, 1e9], labels=['1권', '2권', '3권', '4~5권', '6권+']).astype(str)
+r_['이용대상'] = r_['부가기호'].str.strip().str[:1].map(RD).fillna('기타·미상')
+r_['주제'] = r_['주제분류번호'].str.extract(r'^\s*(\d)')[0].map(KDC).fillna('미분류')
+r_['등록'] = r_.reg.dt.year.astype(int).astype(str)
+r_ = r_[r_['책나이'] != 'nan']
+BASE_ = {'책나이': '1~2년', '복본': '1권', '이용대상': '교양', '주제': '문학', '등록': '2020'}
+XL = pd.get_dummies(r_[list(BASE_)], prefix_sep='=').astype(np.float32)
+XL = XL.drop(columns=[f'{k}={v}' for k, v in BASE_.items()])
+yl = (r_['y'] > 0).astype(int)
+lr = LogisticRegression(C=1e4, max_iter=3000).fit(XL, yl)
+orr = dict(zip(XL.columns, np.exp(lr.coef_[0])))
+pick_ = ['책나이=3~5년', '책나이=6~10년', '책나이=11~20년', '복본=2권', '복본=4~5권', '복본=6권+', '이용대상=아동', '이용대상=전문']
+D['logit'] = {'n': int(len(r_)), 'auc': float(roc_auc_score(yl, lr.predict_proba(XL)[:, 1])),
+              'rows': [{'var': k.split('=')[0], 'level': k.split('=')[1], 'or': float(orr[k])} for k in pick_]}
+
+# ---- 표 5: AI 예측 성능 (단순 계산 vs 모델) ----
+from scipy.stats import spearmanr
+naive = (X['누적월평균'] * 9).values[te]
+top = int(len(yt) * 0.01)
+def perf(p):
+    return {'mae': float(np.mean(np.abs(yt - p))), 'auc': float(roc_auc_score(yt > 0, p)),
+            'top1': float(len(set(np.argsort(-yt)[:top]) & set(np.argsort(-p)[:top])) / top)}
+D['model_cmp'] = {'naive': perf(naive), 'model': perf(pred)}
+
 open(sys.argv[1], 'w', encoding='utf-8').write('window.FINAL = ' + json.dumps(D, ensure_ascii=False, indent=1) + ';\n')
 print(json.dumps(D, ensure_ascii=False, indent=1))
