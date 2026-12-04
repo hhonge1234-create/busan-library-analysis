@@ -1,0 +1,110 @@
+"""기말 발표 덱(docs/final)에 들어가는 숫자를 한 번에 계산한다.
+
+사용법: python3 analysis/make_final_assets.py docs/final/data.js
+"""
+import json
+import sys
+
+import numpy as np
+import pandas as pd
+from sklearn.ensemble import HistGradientBoostingRegressor
+from sklearn.metrics import roc_auc_score
+from sklearn.model_selection import GroupShuffleSplit
+
+DL = '/Users/honghyeon-a/Downloads/'
+BASE = DL + '부산도서관 장서 대출목록 (2025년 12월).csv'
+NEXT = DL + '부산도서관 장서 대출목록 (2026년 09월).csv'
+STAT = DL + '2026%EB%85%84%28%2725%EB%85%84%20%EC%8B%A4%EC%A0%81%29%20%EA%B3%B5%EA%B3%B5%EB%8F%84%EC%84%9C%EA%B4%80%20%ED%86%B5%EA%B3%84%EC%A1%B0%EC%82%AC%20%EA%B2%B0%EA%B3%BC%28261002%29.xlsx'
+KDC = {'0': '총류', '1': '철학', '2': '종교', '3': '사회과학', '4': '자연과학', '5': '기술과학', '6': '예술', '7': '언어', '8': '문학', '9': '역사'}
+RD = {'0': '교양', '1': '실용', '4': '청소년', '7': '아동', '9': '전문'}
+
+
+def load(p):
+    x = pd.read_csv(p, encoding='utf-8-sig', dtype=str)
+    x['L'] = pd.to_numeric(x['대출건수'], errors='coerce').fillna(0).astype(int)
+    x['reg'] = pd.to_datetime(x['등록일자'], errors='coerce')
+    k = x[['ISBN', '도서명', '권']].fillna('').agg('|'.join, axis=1)
+    x['key'] = k
+    x['rk'] = k + '|' + x['reg'].dt.strftime('%Y-%m-%d')
+    x['rk'] = x['rk'] + '#' + x.groupby('rk').cumcount().astype(str)
+    return x
+
+
+a = load(BASE)
+b = load(NEXT)[['rk', 'L']].rename(columns={'L': 'L2'})
+a = a.merge(b, on='rk', how='left')
+a['y'] = (a['L2'] - a['L']).clip(lower=0).fillna(0)          # 최근 약 9개월 대출
+a['pub'] = pd.to_numeric(a['발행년도'].str.extract(r'(\d{4})')[0], errors='coerce')
+a.loc[(a.pub < 1900) | (a.pub > 2025), 'pub'] = np.nan
+a['months'] = ((pd.Timestamp('2025-12-31') - a.reg).dt.days / 30.44).clip(lower=0.5)
+a['n'] = a.groupby('key')['key'].transform('size')
+D = {}
+
+# ---- 슬라이드 2: 쏠림 ----
+N = len(a)
+s = np.sort(a['y'].values)[::-1]
+book = a.groupby('key').agg(n=('y', 'size'), y=('y', 'sum'), title=('도서명', 'first'))
+hot = book[(book.n == 1) & (book.y >= 12)]
+D['books'] = int(N)
+D['idle9'] = float((a['y'] == 0).mean())
+D['top10'] = float(s[:int(N * 0.1)].sum() / s.sum())
+D['loans9'] = int(a['y'].sum())
+D['hot'] = int(len(hot))
+D['hot_examples'] = list(dict.fromkeys(t.strip(' .') for t in hot.sort_values('y', ascending=False)['title'].head(30)))[:6]
+
+# ---- 슬라이드 3: 복본 여러 권 산 인기 신간의 감소 ----
+new = a[(a.reg.dt.year - a.pub).between(0, 1) & (a.reg.dt.year <= 2024) & a.pub.between(2021, 2024) & (a.n >= 3) & a['L2'].notna()]
+g = new.groupby(2025 - new.pub).agg(per=('y', 'mean'), idle=('y', lambda v: (v == 0).mean()), copies=('y', 'size'))
+slope, inter = np.polyfit(g.index, np.log(g['per'].values), 1)
+D['decay'] = [{'age': int(k), 'per': float(r.per), 'idle': float(r.idle), 'copies': int(r.copies)} for k, r in g.iterrows()]
+D['decay_rate'] = float(1 - np.exp(slope))
+D['half_life'] = float(np.log(2) / -slope)
+ex = new.groupby('key').agg(title=('도서명', 'first'), n=('y', 'size'), L=('L', 'sum'), y=('y', 'sum'), pub=('pub', 'first'))
+want = ['미드나잇 라이브러리', '선량한 차별주의자', '불편한 편의점']
+D['examples'] = []
+for w in want:
+    m = a[a['도서명'].str.replace(' ', '').str.startswith(w.replace(' ', '')) & (a.n >= 4)]
+    if len(m):
+        k = m.groupby('key').size().idxmax()
+        mm = a[a.key == k]
+        D['examples'].append({'title': w, 'copies': int(len(mm)), 'pub': int(mm.pub.iloc[0]),
+                              'per_total': float(mm.L.sum() / len(mm)), 'per_recent': float(mm.y.sum() / len(mm))})
+
+# ---- 슬라이드 4: 도서관 통계 ----
+st = pd.read_excel(STAT, sheet_name='원자료_분석용')
+R = st[st['도서관명'].astype(str).str.replace(' ', '') == '부산도서관'].iloc[0]
+num = lambda c: float(pd.to_numeric(R[c], errors='coerce'))
+stock = num('국내서_합계') + num('국외서_합계')
+D['stat'] = {'stock': stock, 'buy': num('연간증가자료_도서자료_구입'), 'donate': num('연간증가자료_도서자료_기증'),
+             'weed': num('연간제적자료_도서자료'), 'budget_2025': num('2025년도 결산액_자료구입비_금액(천원)') * 1000,
+             'local': num('지역자료'), 'ill_given': num('상호대차의뢰 및 제공책수_제공'),
+             'ebooks': num('전자도서_합계')}
+# 전국 중앙값: 장서·대출이 있는 공공도서관 전체 기준 (v2 보고서와 동일)
+nv = lambda c: pd.to_numeric(st[c], errors='coerce')
+okm = (nv('국내서_합계') + nv('국외서_합계') > 0) & (nv('인쇄자료대출_어린이_합계') + nv('인쇄자료대출_청소년_합계') + nv('인쇄자료대출_성인_합계') > 0)
+D['stat']['ill_median'] = float(nv('상호대차의뢰 및 제공책수_제공')[okm].median())
+
+# ---- 슬라이드 5: 예측 모델 (2025.12 정보 → 이후 9개월 대출, 실제 결과로 검증) ----
+m = a[a['L2'].notna()].copy()
+X = pd.DataFrame({
+    '책나이': 2025 - m.pub, '보유개월': m.months, '누적대출': m.L, '누적월평균': m.L / m.months,
+    '복본수': m.n, '같은책_누적대출': m.groupby('key')['L'].transform('sum'), '신간성': m.reg.dt.year - m.pub,
+    '주제': m['주제분류번호'].str.extract(r'^\s*(\d)')[0].map(KDC).fillna('미분류').astype('category'),
+    '이용대상': m['부가기호'].str.strip().str[:1].map(RD).fillna('기타').astype('category'),
+})
+y = m['y'].values
+tr, te = next(GroupShuffleSplit(n_splits=1, test_size=0.3, random_state=0).split(X, y, groups=m['key']))
+model = HistGradientBoostingRegressor(max_iter=300, learning_rate=0.08, categorical_features='from_dtype', random_state=0)
+model.fit(X.iloc[tr], np.log1p(y[tr]))
+pred = np.expm1(model.predict(X.iloc[te])).clip(min=0)
+yt = y[te]
+idle = pred < 0.05
+one = X.iloc[te]['복본수'].values == 1
+top_idx = np.argsort(-np.where(one, pred, -1))[:300]
+D['model'] = {'train': int(len(tr)), 'test': int(len(te)), 'auc': float(roc_auc_score(yt > 0, pred)),
+              'idle_pred': int(idle.sum()), 'idle_precision': float((yt[idle] == 0).mean()),
+              'hot_pred_mean': float(yt[top_idx].mean()), 'hot_pred_6plus': float((yt[top_idx] >= 6).mean()),
+              'one_mean': float(yt[one].mean())}
+
+open(sys.argv[1], 'w', encoding='utf-8').write('window.FINAL = ' + json.dumps(D, ensure_ascii=False, indent=1) + ';\n')
+print(json.dumps(D, ensure_ascii=False, indent=1))
