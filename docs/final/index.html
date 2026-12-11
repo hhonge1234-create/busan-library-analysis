@@ -7,7 +7,7 @@
 <meta name="description" content="부산도서관 장서·대출 데이터 분석: 대출 쏠림이 만드는 문제와 장서정책 제안, A/B 테스트 검증 계획 — 데이터리터러시의 이해 발표 (3분 30초)">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect x=%274%27 y=%276%27 width=%276%27 height=%2222%27 rx=%271%27 fill=%27%232b3990%27/%3E%3Crect x=%2712%27 y=%2710%27 width=%276%27 height=%2218%27 rx=%271%27 fill=%27%23cfd3e3%27/%3E%3Crect x=%2720%27 y=%274%27 width=%276%27 height=%2224%27 rx=%271%27 fill=%27%231a2260%27/%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
-<link rel="stylesheet" href="final.css?v=12">
+<link rel="stylesheet" href="final.css?v=13">
 </head>
 <body>
 <div class="progress"><div class="progress-bar" id="progress"></div></div>
@@ -31,17 +31,13 @@
 <section class="slide" data-anim="default">
   <div class="side"><div class="ch"><small>CHAPTER</small><b>01</b></div></div><span class="pno">분석 결과</span>
   <div class="main">
-    <div class="head rise"><h2>대출은 <em>소수의 책</em>에 쏠려 있다</h2><p>부산도서관 등록 자료 <span id="booksN"></span>권 · 최근 9개월 대출 분석</p></div>
-    <div class="donuts">
-      <div class="donut rise"><svg viewBox="0 0 360 360" id="donut1"></svg>
-        <div class="d-center"><b><span class="count" data-key="top10" data-pct="1">0</span><small>%</small></b></div>
-        <p class="d-cap">대출 100건 중 <b class="navy"><span id="loanN"></span>건</b>은<br><b>상위 10% 책</b>이 가져갔다</p></div>
-      <div class="donut rise"><svg viewBox="0 0 360 360" id="donut2"></svg>
-        <div class="d-center"><b><span class="count" data-key="idle9" data-pct="1">0</span><small>%</small></b></div>
-        <p class="d-cap">책 100권 중 <b class="red"><span id="idleN"></span>권</b>은<br><b>9개월간 한 번도</b> 안 빌려졌다</p></div>
+    <div class="head rise"><h2>대출은 <em>소수의 책</em>에 쏠려 있다</h2><p>부산도서관 책 <span id="booksN"></span>권을 <b>100권</b>으로, 최근 9개월 대출을 <b>100건</b>으로 줄여 보면</p></div>
+    <div class="unit rise">
+      <svg id="unitSvg" viewBox="0 0 1240 560" aria-label="책 100권 위에 대출 100건이 쌓이는 그래프"></svg>
+      <div class="unit-leg"><span><i class="lg book"></i>책 1권</span><span><i class="lg chip"></i>대출 1건</span><span class="muted">많이 빌려진 순서로 왼쪽부터 꽂음</span></div>
     </div>
   </div>
-  <p class="src">부산도서관 장서/대출 데이터(도서관 정보나루) 2025.12 → 2026.09, 같은 책의 대출 증가분으로 최근 9개월 대출 계산</p>
+  <p class="src">부산도서관 장서/대출 데이터(도서관 정보나루) 2025.12 → 2026.09, 같은 책의 대출 증가분으로 최근 9개월 대출 계산 · 98건·89권은 실제 비율, 인기 10권 사이의 배분은 예시</p>
 </section>
 
 <!-- 3. 문제 -->
@@ -166,8 +162,8 @@
   <div class="lines"></div>
   <div class="in">
     <small class="rise">VISION</small>
-    <h2 class="rise">따로 사는 도서관에서,<br><em>함께 돌리는</em> 도서관으로</h2>
-    <div class="kw rise"><span>AI 예측</span><span>도서관 연결</span><span>예측 분배</span></div>
+    <h2 class="rise">따로 사는 도서관에서,<br><em>함께 나누는</em> 도서관으로</h2>
+    <div class="kw rise"><span>AI로 예측하고</span><span>도서관을 잇고</span><span>함께 나눈다</span></div>
   </div>
   <p class="thx rise">감사합니다 · 데이터리터러시의 이해 · 홍현아</p>
 </section>
@@ -185,7 +181,7 @@
 </nav>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.2/anime.min.js"></script>
-<script src="data.js?v=12"></script>
-<script src="final.js?v=12"></script>
+<script src="data.js?v=13"></script>
+<script src="final.js?v=13"></script>
 </body>
 </html>

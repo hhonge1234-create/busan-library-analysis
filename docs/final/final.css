@@ -325,3 +325,13 @@ b { font-weight: 800; }
 .effects { margin-top: 20px; display: flex; justify-content: center; gap: 12px; }
 .effects span { font-size: 21px; font-weight: 800; padding: 12px 22px; border-radius: 999px; background: var(--navy-xl); color: var(--navy); }
 .effects span.hl { background: var(--navy); color: #fff; }
+
+/* ===== 챕터 1 단위 그래프 ===== */
+.unit { margin-top: 6px; }
+.unit svg { width: 100%; height: auto; display: block; overflow: visible; font-family: Pretendard, sans-serif; }
+.unit .bk.hot { fill: #1a2260; } .unit .bk.some { fill: #9aa1bd; } .unit .bk.zero { fill: #9aa1bd; }
+.unit .chip { fill: #4b5bd1; }
+.unit-leg { display: flex; gap: 26px; justify-content: center; margin-top: 4px; font-size: 18px; font-weight: 700; color: var(--ink-2); }
+.unit-leg .lg { display: inline-block; vertical-align: -2px; margin-right: 8px; border-radius: 2px; }
+.unit-leg .lg.book { width: 10px; height: 22px; background: #9aa1bd; }
+.unit-leg .lg.chip { width: 12px; height: 12px; background: #4b5bd1; }

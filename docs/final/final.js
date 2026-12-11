@@ -36,17 +36,40 @@
   set('abWake', fmt(F.ab_wake.n_per_group));
   set('p0', pct(F.ab_wake.p0, 2));
 
-  /* ---------- 챕터 1: 도넛 2개 ---------- */
-  const donut = (id, frac, color) => {
-    const r = 140, c = 2 * Math.PI * r;
-    $(id).innerHTML = `<circle cx="180" cy="180" r="${r}" fill="none" stroke="#e9ecfb" stroke-width="56"/>` +
-      `<circle class="arc" cx="180" cy="180" r="${r}" fill="none" stroke="${color}" stroke-width="56" stroke-linecap="butt" ` +
-      `stroke-dasharray="${c * frac} ${c}" data-len="${c * frac}" transform="rotate(-90 180 180)"/>`;
-  };
-  donut('donut1', F.top10, '#2b3990');
-  donut('donut2', F.idle9, '#e2474a');
-  set('loanN', loan98);
-  set('idleN', Math.round(F.idle9 * 100));
+  /* ---------- 챕터 1: 책 100권 위에 대출 100건이 쌓이는 단위 그래프 ---------- */
+  const idleN = Math.round(F.idle9 * 100);                        // 9개월간 0회인 책 수 (100권 기준)
+  (function () {
+    const X0 = 40, BW = 9, GAP = 3, BASE = 470, CH = 9, CG = 2;
+    const top = [16, 14, 12, 11, 10, 9, 8, 7, 6, 5];                // 인기 10권 사이 배분(예시) — 합계를 실제 비율에 맞춤
+    const diff = loan98 - top.reduce((a, b) => a + b, 0); top[0] += diff;
+    const rest = 100 - loan98, restBooks = 100 - 10 - idleN;         // 나머지 90권 중 대출이 있는 책
+    const counts = Array.from({ length: 100 }, (_, i) => i < 10 ? top[i] : 0);
+    for (let k = 0; k < rest; k++) counts[10 + (k % Math.max(restBooks, 1))] += 1;
+    let seed = 3; const rnd = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
+    let h = '', chips = [];
+    counts.forEach((c, i) => {
+      const x = X0 + i * (BW + GAP), bh = 46 + Math.round(rnd() * 26);
+      const cls = i < 10 ? 'hot' : (c > 0 ? 'some' : 'zero');
+      h += `<rect class="bk ${cls}" x="${x}" y="${BASE - bh}" width="${BW}" height="${bh}" rx="1.5" data-h="${bh}"/>`;
+      for (let k = 0; k < c; k++) chips.push(`<rect class="chip" x="${x}" y="${BASE - bh - (k + 1) * (CH + CG)}" width="${BW}" height="${CH}" rx="2"/>`);
+    });
+    h += `<rect x="20" y="${BASE}" width="1220" height="10" fill="#cfd3e3" rx="2"/>`;
+    // 순서를 섞어 '떨어지는' 느낌으로
+    for (let k = chips.length - 1; k > 0; k--) { const r = Math.floor(rnd() * (k + 1)); [chips[k], chips[r]] = [chips[r], chips[k]]; }
+    h += chips.join('');
+    // 설명 라벨
+    const x10 = X0 + 10 * (BW + GAP) - GAP;
+    h += `<g class="ulab"><path d="M${X0},${BASE + 28} L${X0},${BASE + 38} L${x10},${BASE + 38} L${x10},${BASE + 28}" fill="none" stroke="#2b3990" stroke-width="3"/>` +
+         `<text x="${X0}" y="${BASE + 72}" font-size="24" font-weight="800" fill="#2b3990">인기 10권</text></g>`;
+    const xz0 = X0 + (10 + restBooks) * (BW + GAP), xz1 = X0 + 100 * (BW + GAP) - GAP;
+    h += `<g class="ulab"><path d="M${xz0},${BASE + 28} L${xz0},${BASE + 38} L${xz1},${BASE + 38} L${xz1},${BASE + 28}" fill="none" stroke="#e2474a" stroke-width="3"/>` +
+         `<text x="${xz1}" y="${BASE + 72}" text-anchor="end" font-size="24" font-weight="800" fill="#e2474a">${idleN}권은 9개월간 0회</text></g>`;
+    h += `<g class="ulab"><text x="${x10 + 60}" y="120" font-size="88" font-weight="800" fill="#2b3990" letter-spacing="-3">${loan98}건</text>` +
+         `<text x="${x10 + 64}" y="160" font-size="26" font-weight="700" fill="#1b1f3b">대출 100건 중 ${loan98}건이 인기 10권 위로</text>` +
+         `<path d="M${x10 + 50},110 Q${x10 + 10},110 ${x10 - 30},175" fill="none" stroke="#2b3990" stroke-width="3" marker-end="url(#ah)"/></g>`;
+    h = `<defs><marker id="ah" markerWidth="10" markerHeight="10" refX="6" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 Z" fill="#2b3990"/></marker></defs>` + h;
+    $('unitSvg').innerHTML = h;
+  })();
 
   /* ---------- 문제 2: 부산도서관 vs 전국 ---------- */
   const P = F.peer;
@@ -125,6 +148,15 @@
       anime({ targets: slide.querySelectorAll('.dot'), opacity: [0, 1], delay: anime.stagger(12, { start: 200 }), duration: 300, easing: 'linear' });
       anime({ targets: slide.querySelectorAll('.node, .hub'), opacity: [0, 1], delay: anime.stagger(150, { start: 400 }), duration: 500, easing: 'linear' });
     }
+    if (slide.querySelector('#unitSvg')) {
+      const bks = slide.querySelectorAll('.bk'), chips = slide.querySelectorAll('.chip'), labs = slide.querySelectorAll('.ulab');
+      anime.set(bks, { scaleY: 0 }); anime.set(chips, { opacity: 0, translateY: -420 }); anime.set(labs, { opacity: 0 });
+      bks.forEach(b => { b.style.transformBox = 'fill-box'; b.style.transformOrigin = '50% 100%'; });
+      anime({ targets: bks, scaleY: 1, delay: anime.stagger(6, { start: 200 }), duration: 500, easing: 'easeOutQuart' });
+      anime({ targets: chips, opacity: 1, translateY: 0, delay: anime.stagger(22, { start: 900 }), duration: 650, easing: 'easeOutBounce' });
+      anime({ targets: slide.querySelectorAll('.bk.zero'), fill: ['#9aa1bd', '#e3e6f2'], delay: 900 + chips.length * 22 + 300, duration: 600, easing: 'linear' });
+      anime({ targets: labs, opacity: 1, delay: anime.stagger(300, { start: 900 + chips.length * 22 + 500 }), duration: 600, easing: 'linear' });
+    }
     slide.querySelectorAll('.arc').forEach((a, k) => {
       const L = +a.dataset.len;
       anime({ targets: a, strokeDasharray: [`0 ${2 * Math.PI * 140}`, `${L} ${2 * Math.PI * 140}`], duration: 1400, delay: 400 + k * 300, easing: 'easeOutCubic' });
@@ -141,7 +173,7 @@
     ['1:05–1:45', `그동안 이 문제를 풀기 어려웠던 이유는 네 가지입니다. 첫째, 인기가 너무 짧습니다. ${F.half_life.toFixed(1)}년이면 반으로 줄어드는데, 희망도서는 비치까지 2~3주가 걸립니다. 둘째, 많이 사도 소용없습니다. 같은 책을 6권 이상 가지면 각 권이 빌려질 가능성은 1권짜리의 100분의 ${Math.round(OR['복본=6권+'] * 100)}입니다. 셋째, 도서관마다 따로 움직입니다. 부산도서관이 다른 도서관에 빌려준 책은 1년에 ${fmt(F.stat.ill_given)}권으로, 전국 중앙값의 9분의 1입니다. 넷째, 공개 데이터는 누적값이라 지금 무엇이 몰리는지 바로 보이지 않습니다.`],
     ['1:45–2:20', `그래서 AI로 수요를 미리 봤습니다. 작년 12월 데이터로 9개월 뒤를 예측해 실제와 비교했더니, 몰릴 거라 고른 300권은 실제로 평균 ${F.model.hot_pred_mean.toFixed(0)}번 가까이 빌려졌고, 안 빌려질 거라 고른 책은 ${pct(F.model.idle_precision, 1)}가 맞았습니다. 인기가 식는 시점도 계산할 수 있습니다.`],
     ['2:20–3:10', `이 예측으로 도서관을 연결하고 책을 나눕니다. 부산 도서관 177곳은 이미 책이음으로 이어져 있습니다. 첫째, 몰릴 책은 도서관마다 따로 사지 않고 부산 전체 수요만큼만 종이책과 전자책으로 삽니다. 둘째, 수요가 예측된 도서관으로 미리 보냅니다. 셋째, 책이 없는 도서관은 책이음과 책바다로 바로 이어 줍니다. 넷째, 인기가 식으면 작은도서관으로 옮깁니다. 지금 쉬는 여분 복본만 ${(F.movable / 10000).toFixed(0)}만 권입니다. 그러면 기다림도, 중복 구입도, 쉬는 책도 줄어듭니다.`],
-    ['3:10–3:20', '따로 사는 도서관에서, 함께 돌리는 도서관으로. 감사합니다.'],
+    ['3:10–3:20', '따로 사는 도서관에서, 함께 나누는 도서관으로. 감사합니다.'],
   ];
 
   /* ---------- 내비게이션 ---------- */
