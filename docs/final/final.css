@@ -341,3 +341,13 @@ b { font-weight: 800; }
 .rep-box { border: 1px solid var(--line); border-radius: 18px; padding: 18px 22px 10px; }
 .rep-t { font-size: 20px; font-weight: 800; color: var(--navy); margin-bottom: 6px; }
 .rep-box svg { width: 100%; height: auto; display: block; font-family: Pretendard, sans-serif; overflow: visible; }
+
+/* ===== 챕터 1 롱테일 ===== */
+.tailwrap svg { width: 100%; height: auto; display: block; overflow: visible; font-family: Pretendard, sans-serif; }
+.tail-tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 10px; }
+.tt { display: flex; align-items: center; gap: 12px; background: var(--navy); color: #fff; border-radius: 14px; padding: 14px 22px; font-size: 20px; font-weight: 700; }
+.tt i { font-style: normal; opacity: .7; }
+.tt .v { font-size: 38px; font-weight: 800; letter-spacing: -.02em; }
+.tt small { font-size: 16px; opacity: .85; }
+.tt.gray { background: #eef0f7; color: var(--ink-2); }
+.tt.gray .v { color: var(--red); }

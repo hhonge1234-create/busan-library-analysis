@@ -51,6 +51,8 @@ D['top10'] = float(s[:int(N * 0.1)].sum() / s.sum())
 _asc = np.sort(a['y'].values)
 _cum = np.cumsum(_asc) / _asc.sum()
 D['lorenz'] = [float(_cum[min(int(N * q / 100), N - 1)]) if q else 0.0 for q in range(101)]   # 보고서 그림 3-a와 같은 곡선
+_desc = _asc[::-1]
+D['tail'] = [float(c.mean()) for c in np.array_split(_desc, 200)]   # 많이 빌려진 순서 200구간(0.5%씩)의 권당 대출
 D['loans9'] = int(a['y'].sum())
 D['hot'] = int(len(hot))
 D['hot_examples'] = list(dict.fromkeys(t.strip(' .') for t in hot.sort_values('y', ascending=False)['title'].head(30)))[:6]
