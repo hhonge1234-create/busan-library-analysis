@@ -335,3 +335,9 @@ b { font-weight: 800; }
 .unit-leg .lg { display: inline-block; vertical-align: -2px; margin-right: 8px; border-radius: 2px; }
 .unit-leg .lg.book { width: 10px; height: 22px; background: #9aa1bd; }
 .unit-leg .lg.chip { width: 12px; height: 12px; background: #4b5bd1; }
+
+/* ===== 챕터 1: 보고서 그림 3 ===== */
+.rep { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; margin-top: 4px; }
+.rep-box { border: 1px solid var(--line); border-radius: 18px; padding: 18px 22px 10px; }
+.rep-t { font-size: 20px; font-weight: 800; color: var(--navy); margin-bottom: 6px; }
+.rep-box svg { width: 100%; height: auto; display: block; font-family: Pretendard, sans-serif; overflow: visible; }
