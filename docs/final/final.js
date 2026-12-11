@@ -36,40 +36,26 @@
   set('abWake', fmt(F.ab_wake.n_per_group));
   set('p0', pct(F.ab_wake.p0, 2));
 
-  /* ---------- 챕터 1: 롱테일 그래프 (많이 빌려진 순서로 세운 책) ---------- */
-  const shareTop = q => 1 - F.lorenz[100 - q];
-  const halfQ = [1, 2, 3, 4, 5].find(q => shareTop(q) >= 0.5) || 3;   // 대출의 절반을 처음 넘는 지점
-  set('tTop3', halfQ + '%'); set('tTop3v', pct(shareTop(halfQ)));
-  set('tTop10v', pct(F.top10)); set('tRestv', pct(1 - F.top10));
+  /* ---------- 챕터 1: 책 아이콘 10권 ---------- */
+  set('b10Loan', loan98);
   (function () {
-    const L = 80, R = 1210, T = 20, B = 360, n = F.tail.length, ymax = 10;
-    const x = i => L + (R - L) * i / n, y = v => B - (B - T) * Math.min(v, ymax) / ymax;
-    const z = F.tail.findIndex(v => v === 0);                      // 대출 0이 시작되는 구간
-    const hq = Math.round(halfQ / 100 * n);                        // 상위 halfQ% 경계
-    const area = (a, b) => { let d = `M${x(a)},${B}`; for (let i = a; i < b; i++) d += ` L${x(i)},${y(F.tail[i])} L${x(i + 1)},${y(F.tail[i])}`; return d + ` L${x(b)},${B} Z`; };
-    let h = `<defs><clipPath id="tailClip"><rect id="tailClipRect" x="${L}" y="0" width="${R - L}" height="${B + 4}"/></clipPath></defs>`;
-    [0, 2, 4, 6, 8, 10].forEach(v => {
-      h += `<line x1="${L}" y1="${y(v)}" x2="${R}" y2="${y(v)}" stroke="#eef0f7"/><text x="${L - 12}" y="${y(v) + 5}" text-anchor="end" font-size="15" fill="#9096ad">${v}회</text>`;
-    });
-    [0, 10, 20, 40, 60, 80, 100].forEach(q => { h += `<text x="${x(q / 100 * n)}" y="${B + 26}" text-anchor="middle" font-size="15" fill="#9096ad">${q}%</text>`; });
-    // 0회 구간 바닥 음영
-    h += `<rect class="t-zero" x="${x(z)}" y="${T}" width="${R - x(z)}" height="${B - T}" fill="#f4f5fa"/>`;
-    h += `<g clip-path="url(#tailClip)">` +
-         `<path d="${area(0, hq)}" fill="#1a2260"/>` +
-         `<path d="${area(hq, z)}" fill="#6f7be0"/>` +
-         `<line x1="${x(z)}" y1="${B - 1}" x2="${R}" y2="${B - 1}" stroke="#b9bfd6" stroke-width="4"/></g>`;
-    h += `<line x1="${L}" y1="${B}" x2="${R}" y2="${B}" stroke="#555b75" stroke-width="1.5"/>`;
-    // 라벨 3개
-    h += `<g class="t-lab"><path d="M${x(z) + 10},${y(7.6)} Q${x(hq) + 30},${y(7.6)} ${x(2)},${y(8.6)}" fill="none" stroke="#1a2260" stroke-width="2.5" marker-end="url(#tah)"/>` +
-         `<text x="${x(z) + 18}" y="${y(7.6) + 9}" font-size="26" font-weight="800" fill="#1a2260">상위 ${halfQ}% 책이 대출의 ${pct(shareTop(halfQ))}</text></g>`;
-    h += `<g class="t-lab"><line x1="${x(z)}" y1="${T}" x2="${x(z)}" y2="${B}" stroke="#2b3990" stroke-width="2" stroke-dasharray="6 6"/>` +
-         `<text x="${x(z) + 14}" y="${y(4.2)}" font-size="22" font-weight="800" fill="#2b3990">← 여기까지 대출의 ${pct(F.top10)}</text></g>`;
-    h += `<g class="t-lab"><text x="${(x(z) + R) / 2}" y="${y(1.9)}" text-anchor="middle" font-size="46" font-weight="800" fill="#e2474a">10권 중 9권</text>` +
-         `<text x="${(x(z) + R) / 2}" y="${y(1.9) + 38}" text-anchor="middle" font-size="22" font-weight="700" fill="#555b75">9개월 동안 한 번도 안 빌려짐 (${pct(F.idle9, 1)})</text></g>`;
-    h += `<text x="${(L + R) / 2}" y="${B + 58}" text-anchor="middle" font-size="16" font-weight="600" fill="#555b75">책 61.8만 권 (많이 빌려진 순서 →)</text>`;
-    h += `<text x="${L}" y="${T - 12}" font-size="14" font-weight="700" fill="#555b75">권당 대출 (최근 9개월)</text>`;
-    h = h.replace('</defs>', `<marker id="tah" markerWidth="10" markerHeight="10" refX="6" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 Z" fill="#1a2260"/></marker></defs>`);
-    $('tailSvg').innerHTML = h;
+    const W = 92, H = 132, G = 26, X0 = (1240 - (10 * W + 9 * G)) / 2, Y = 70;
+    const book = (x, on) => {
+      const c = on ? '#2b3990' : '#d5d9e6', sp = on ? '#1a2260' : '#bfc4d6', ln = on ? '#8e98e8' : '#eceef5';
+      return `<g class="bk10 ${on ? 'on' : 'off'}">` +
+        `<rect x="${x}" y="${Y}" width="${W}" height="${H}" rx="8" fill="${c}"/>` +
+        `<rect x="${x}" y="${Y}" width="16" height="${H}" rx="6" fill="${sp}"/>` +
+        `<rect x="${x + 28}" y="${Y + 26}" width="${W - 42}" height="7" rx="3" fill="${ln}"/>` +
+        `<rect x="${x + 28}" y="${Y + 42}" width="${W - 56}" height="7" rx="3" fill="${ln}"/>` +
+        `<rect x="${x + 8}" y="${Y + H - 10}" width="${W - 10}" height="6" rx="2" fill="#fff" opacity=".6"/></g>`;
+    };
+    let h = '';
+    for (let k = 0; k < 10; k++) h += book(X0 + k * (W + G), k === 0);
+    const x1 = X0 + W / 2, gx0 = X0 + W + G, gx1 = X0 + 10 * W + 9 * G;
+    h += `<g class="b10-lab"><text x="${x1}" y="${Y - 22}" text-anchor="middle" font-size="22" font-weight="800" fill="#2b3990">빌려진 책 1권</text></g>`;
+    h += `<g class="b10-lab"><path d="M${gx0},${Y + H + 22} L${gx0},${Y + H + 34} L${gx1},${Y + H + 34} L${gx1},${Y + H + 22}" fill="none" stroke="#e2474a" stroke-width="3"/>` +
+         `<text x="${(gx0 + gx1) / 2}" y="${Y + H + 74}" text-anchor="middle" font-size="30" font-weight="800" fill="#e2474a">9권은 9개월 동안 한 번도 안 빌려짐</text></g>`;
+    $('booksSvg').innerHTML = h;
   })();
 
   /* ---------- 문제 2: 부산도서관 vs 전국 ---------- */
@@ -149,11 +135,9 @@
       anime({ targets: slide.querySelectorAll('.dot'), opacity: [0, 1], delay: anime.stagger(12, { start: 200 }), duration: 300, easing: 'linear' });
       anime({ targets: slide.querySelectorAll('.node, .hub'), opacity: [0, 1], delay: anime.stagger(150, { start: 400 }), duration: 500, easing: 'linear' });
     }
-    if (slide.querySelector('#tailSvg')) {
-      const r = slide.querySelector('#tailClipRect'), full = +r.getAttribute('width');
-      const o = { w: 0 }; r.setAttribute('width', 0);
-      anime({ targets: o, w: full, duration: 1000, delay: 250, easing: 'easeInOutCubic', update: () => r.setAttribute('width', o.w) });
-      anime({ targets: slide.querySelectorAll('.t-lab'), opacity: [0, 1], delay: anime.stagger(250, { start: 1100 }), duration: 350, easing: 'linear' });
+    if (slide.querySelector('#booksSvg')) {
+      anime({ targets: slide.querySelectorAll('.bk10'), opacity: [0, 1], translateY: [16, 0], delay: anime.stagger(50, { start: 150 }), duration: 400, easing: 'easeOutCubic' });
+      anime({ targets: slide.querySelectorAll('.b10-lab'), opacity: [0, 1], delay: anime.stagger(200, { start: 750 }), duration: 350, easing: 'linear' });
     }
     slide.querySelectorAll('.arc').forEach((a, k) => {
       const L = +a.dataset.len;

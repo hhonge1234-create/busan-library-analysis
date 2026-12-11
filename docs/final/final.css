@@ -351,3 +351,12 @@ b { font-weight: 800; }
 .tt small { font-size: 16px; opacity: .85; }
 .tt.gray { background: #eef0f7; color: var(--ink-2); }
 .tt.gray .v { color: var(--red); }
+
+/* ===== 챕터 1: 책 아이콘 10권 ===== */
+.books10 { margin-top: 26px; }
+.books10 svg { width: 100%; height: auto; display: block; overflow: visible; font-family: Pretendard, sans-serif; }
+.bk10 { transform-box: fill-box; }
+.b10-line { width: 900px; margin: 18px auto 0; border-top: 2px solid var(--line); }
+.b10-msg { text-align: center; font-size: 40px; font-weight: 800; line-height: 1.4; margin-top: 26px; color: var(--ink); letter-spacing: -.02em; }
+.b10-msg b { color: var(--navy); font-size: 52px; }
+.b10-msg em { font-style: normal; color: var(--navy); }
