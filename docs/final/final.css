@@ -360,3 +360,19 @@ b { font-weight: 800; }
 .b10-msg { text-align: center; font-size: 40px; font-weight: 800; line-height: 1.4; margin-top: 26px; color: var(--ink); letter-spacing: -.02em; }
 .b10-msg b { color: var(--navy); font-size: 52px; }
 .b10-msg em { font-style: normal; color: var(--navy); }
+
+/* ===== 챕터 2: 문제 (왼쪽 2장 + 오른쪽 큰 카드) ===== */
+.probs2 { display: grid; grid-template-columns: 1fr 1.25fr; gap: 26px; align-items: stretch; }
+.p-left { display: grid; gap: 26px; }
+.prob2 { border: 1px solid var(--line); border-radius: 18px; overflow: hidden; display: flex; flex-direction: column; }
+.prob2 .ph { background: var(--navy); color: #fff; padding: 16px 26px; }
+.prob2 .ph small { font-size: 14px; font-weight: 700; opacity: .8; letter-spacing: .04em; }
+.prob2 .ph h3 { font-size: 28px; font-weight: 800; margin-top: 2px; }
+.prob2.big .ph { background: var(--red); }
+.pb2 { padding: 20px 26px; display: flex; flex-direction: column; flex: 1; }
+.prob2 .pbig { font-size: 72px; }
+.prob2 .pcap { font-size: 20px; }
+.vbars.big { height: 330px; margin-top: 18px; gap: 22px; }
+.vbars.big .val { font-size: 22px; }
+.vbars.big .yr { font-size: 18px; }
+.vcap { text-align: center; font-size: 15px; color: var(--muted); margin-top: 8px; font-weight: 600; }

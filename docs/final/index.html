@@ -7,7 +7,7 @@
 <meta name="description" content="부산도서관 장서·대출 데이터 분석: 대출 쏠림이 만드는 문제와 장서정책 제안, A/B 테스트 검증 계획 — 데이터리터러시의 이해 발표 (3분 30초)">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect x=%274%27 y=%276%27 width=%276%27 height=%2222%27 rx=%271%27 fill=%27%232b3990%27/%3E%3Crect x=%2712%27 y=%2710%27 width=%276%27 height=%2218%27 rx=%271%27 fill=%27%23cfd3e3%27/%3E%3Crect x=%2720%27 y=%274%27 width=%276%27 height=%2224%27 rx=%271%27 fill=%27%231a2260%27/%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
-<link rel="stylesheet" href="final.css?v=18">
+<link rel="stylesheet" href="final.css?v=19">
 </head>
 <body>
 <div class="progress"><div class="progress-bar" id="progress"></div></div>
@@ -44,37 +44,31 @@
   <div class="side"><div class="ch"><small>CHAPTER</small><b>02</b></div></div><span class="pno">문제</span>
   <div class="main">
     <div class="head rise"><h2>쏠림이 만드는 <em>세 가지 문제</em></h2></div>
-    <div class="probs">
-      <div class="prob rise">
-        <div class="ph"><small>문제 1 · 이용자</small><h3>인기 책은 늘 없다</h3></div>
-        <div class="pb">
-          <p class="pbig"><span id="hotN"></span><small>종</small></p>
-          <p class="pcap">1권뿐인데 9개월에 <b>12번 넘게</b> 빌려진 책<br>2주씩 빌려 주면 <b>절반 넘게 '대출 중'</b></p>
-          <div class="mini">
-            <p class="mhead">예) 늘 대출 중인 책</p>
-            <p class="pcap" style="margin-top:0">『흔한남매 흔한게임』 · 『who? special 페이커』 · 『웃소』 · 『안녕 자두야』</p>
-          </div>
+    <div class="probs2">
+      <div class="p-left">
+        <div class="prob2 rise">
+          <div class="ph"><small>문제 1 · 이용자</small><h3>인기 책은 늘 없다</h3></div>
+          <div class="pb2"><p class="pbig"><span id="hotN"></span><small>종</small></p>
+            <p class="pcap">1권뿐인데 9개월에 <b>12번 넘게</b> 빌려진 책<br>2주씩 빌려 주면 <b>절반 넘게 '대출 중'</b></p></div>
+        </div>
+        <div class="prob2 rise">
+          <div class="ph"><small>문제 2 · 도서관</small><h3>나머지 책은 쉰다</h3></div>
+          <div class="pb2"><p class="pbig"><span id="deadN"></span><small>권</small></p>
+            <p class="pcap">2년 넘게 한 번도 안 빌려진 책<br><b>들어오기만 하고 나가지 않는다</b></p></div>
         </div>
       </div>
-      <div class="prob rise">
-        <div class="ph"><small>문제 2 · 도서관</small><h3>나머지 책은 쉰다</h3></div>
-        <div class="pb">
-          <p class="pbig"><span id="deadN"></span><small>권</small></p>
-          <p class="pcap">2년 넘게 한 번도 안 빌려진 책<br><b>들어오기만 하고 나가지 않는다</b></p>
-          <div class="mini" id="peerMini"></div>
-        </div>
-      </div>
-      <div class="prob rise">
+      <div class="prob2 big rise">
         <div class="ph"><small>문제 3 · 그럼 많이 사면?</small><h3>금방 식는다</h3></div>
-        <div class="pb">
+        <div class="pb2">
           <p class="pbig">10권 중 <span id="idle4"></span><small>권</small></p>
-          <p class="pcap">3권 이상 산 인기 신간,<br><b>4년 차엔 대부분 쉰다</b></p>
-          <div class="vbars" id="vbars"></div>
+          <p class="pcap">3권 이상 산 인기 신간, <b>4년 차엔 10권 중 9권이 쉰다</b></p>
+          <div class="vbars big" id="vbars"></div>
+          <p class="vcap">권당 최근 9개월 대출 (출간 후 연차별)</p>
         </div>
       </div>
     </div>
   </div>
-  <p class="src">문제 3: 출간 1년 안에 등록된 2021~2024년 출간 도서 중 같은 책 3권 이상, 권당 최근 9개월 대출 · 문제 2 비교: 2025년 공공도서관 통계조사(문화체육관광부)</p>
+  <p class="src">문제 3: 출간 1년 안에 등록된 2021~2024년 출간 도서 중 같은 책 3권 이상, 권당 최근 9개월 대출</p>
 </section>
 
 <!-- 4. 왜 어려웠나 -->
@@ -180,7 +174,7 @@
 </nav>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.2/anime.min.js"></script>
-<script src="data.js?v=18"></script>
-<script src="final.js?v=18"></script>
+<script src="data.js?v=19"></script>
+<script src="final.js?v=19"></script>
 </body>
 </html>

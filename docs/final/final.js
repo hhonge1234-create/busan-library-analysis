@@ -62,7 +62,7 @@
   const P = F.peer;
   const mrow = (k, v, max, me, txt) =>
     `<div class="mrow"><span>${k}</span><span class="track"><span class="fill grow ${me ? 'me' : ''}" style="display:block;width:${Math.max(v / max * 100, 1.5)}%"></span></span><span class="v">${txt}</span></div>`;
-  $('peerMini').innerHTML =
+  if ($('peerMini')) $('peerMini').innerHTML =
     '<p class="mhead">새로 들어온 책 중 기증 비율</p>' +
     mrow('부산도서관', P.busan_lib['기증 비율'], 0.6, true, pct(P.busan_lib['기증 비율'])) +
     mrow('전국 도서관', P.nat_med['기증 비율'], 0.6, false, pct(P.nat_med['기증 비율'])) +
@@ -73,7 +73,7 @@
   /* ---------- 문제 3: 출간 후 연차별 권당 대출 ---------- */
   const maxPer = Math.max(...F.decay_cmp.map(r => r.multi_per));
   $('vbars').innerHTML = F.decay_cmp.map((r, i) =>
-    `<div class="vb"><span class="val">${r.multi_per.toFixed(2)}회</span><span class="col grow-v ${i >= 2 ? 'fade2' : (i === 1 ? 'fade' : '')}" style="height:${r.multi_per / maxPer * 150}px"></span><span class="yr">${r.age}년 차</span></div>`).join('');
+    `<div class="vb"><span class="val">${r.multi_per.toFixed(2)}회</span><span class="col grow-v ${i >= 2 ? 'fade2' : (i === 1 ? 'fade' : '')}" style="height:${r.multi_per / maxPer * 250}px"></span><span class="yr">${r.age}년 차</span></div>`).join('');
 
   /* ---------- 원인: 계단 막대 (오즈비 × 100) ---------- */
   const OR = Object.fromEntries(F.logit.rows.map(r => [r.var + '=' + r.level, r.or]));
