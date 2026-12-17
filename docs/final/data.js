@@ -308,7 +308,7 @@ window.FINAL = {
   0.0
  ],
  "loans9": 149450,
- "hot": 324,
+ "hot": 324, "hot_mean": 12.814814814814815,
  "hot_examples": [
   "웃소 11",
   "who? special 페이커",

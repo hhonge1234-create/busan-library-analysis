@@ -445,3 +445,56 @@ b { font-weight: 800; }
 .pc:not(.red) { justify-content: center; }
 .wt { justify-content: center; min-height: 520px; }
 .why4 { margin-top: 10px; }
+
+/* ===== 4장 v2 ===== */
+.pr3 { grid-template-columns: 1.15fr 0.85fr 1.3fr; }
+.pc { justify-content: flex-start !important; padding: 26px 26px; }
+.pc-t { font-size: 22px; font-weight: 800; color: var(--ink); align-self: stretch; text-align: left; padding-bottom: 14px; border-bottom: 2px solid var(--line); margin-bottom: 18px; }
+.pc-t b { color: var(--red); }
+.pc-n2 { font-size: 64px; font-weight: 800; color: var(--navy); letter-spacing: -.03em; line-height: 1.05; }
+.pc-n2 small { font-size: 28px; margin-left: 3px; }
+.pc .pc-i { width: 96px; height: 96px; margin: 6px 0 14px; }
+.cal { display: grid; grid-template-columns: repeat(10, 1fr); gap: 5px; width: 100%; margin-top: 22px; }
+.cal i { aspect-ratio: 1; border-radius: 5px; background: #e4e7f2; }
+.cal i.on { background: var(--red); }
+.cal-l { font-size: 15px; color: var(--ink-2); margin-top: 12px; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; justify-content: center; font-weight: 600; }
+.cal-l .k { width: 14px; height: 14px; border-radius: 4px; background: #e4e7f2; display: inline-block; margin-left: 6px; }
+.cal-l .k.red { background: var(--red); } .cal-l .k.navy { background: var(--navy); }
+.pc-p { margin-top: auto; padding-top: 16px; font-size: 26px; font-weight: 800; color: var(--ink); }
+.pc-p b { color: var(--red); }
+.pc-p.red b { color: var(--red); }
+.tenr { width: 100%; display: grid; gap: 12px; margin-top: 18px; }
+.tr10 { display: grid; grid-template-columns: 62px 1fr 76px; align-items: center; gap: 10px; }
+.tr10 .yr { font-size: 17px; font-weight: 700; color: var(--muted); text-align: left; }
+.tr10 .bk { display: grid; grid-template-columns: repeat(10, 1fr); gap: 5px; }
+.tr10 .bk i { height: 38px; border-radius: 4px; background: #d9dceb; }
+.tr10 .bk i.on { background: var(--navy); }
+.tr10 b { font-size: 19px; font-weight: 800; color: var(--ink-2); text-align: right; }
+.tr10 b.hl { color: var(--red); font-size: 22px; }
+/* ===== 5장 v2 ===== */
+.why2 { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+.wc { border: 1px solid var(--line); border-radius: 18px; overflow: hidden; }
+.wc-h { display: flex; align-items: center; gap: 12px; padding: 16px 24px; background: var(--navy-xl); }
+.wc-h .no { width: 34px; height: 34px; border-radius: 50%; background: var(--navy); color: #fff; font-weight: 800; font-size: 17px; display: inline-flex; align-items: center; justify-content: center; flex: none; }
+.wc-h h3 { font-size: 25px; font-weight: 800; }
+.wc-h h3 b { color: var(--red); }
+.wc-b { padding: 18px 24px 20px; }
+.wc-v { min-height: 92px; display: flex; flex-direction: column; justify-content: center; gap: 10px; }
+.wc-n { font-size: 60px; font-weight: 800; color: var(--red); line-height: 1; letter-spacing: -.03em; display: inline; }
+.wc-n small { font-size: 26px; }
+.wc-c { display: inline; font-size: 22px; font-weight: 700; margin-left: 10px; color: var(--ink); }
+.wc-t { font-size: 18px; line-height: 1.6; color: var(--ink-2); margin-top: 12px; }
+.wc-t b { color: var(--ink); }
+.cmp { display: grid; grid-template-columns: 130px 1fr 80px; align-items: center; gap: 12px; font-size: 16px; font-weight: 700; color: var(--ink-2); line-height: 1.25; }
+.cmp i { height: 28px; background: #eef0f7; border-radius: 7px; overflow: hidden; display: block; }
+.cmp i em { display: block; height: 100%; background: var(--navy); border-radius: 7px; }
+.cmp i em.r { background: var(--red); }
+.cmp b { font-size: 20px; color: var(--ink); text-align: right; }
+.twin { display: flex; align-items: center; gap: 18px; justify-content: center; }
+.twin > div { border: 2px solid var(--line); border-radius: 12px; padding: 8px 22px; text-align: center; display: grid; }
+.twin b { font-size: 16px; color: var(--muted); } .twin span { font-size: 24px; font-weight: 800; color: var(--navy); }
+.twin small { font-size: 14px; color: var(--red); font-weight: 700; }
+.twin p { font-size: 34px; font-weight: 800; color: var(--muted); }
+
+.wc-v.row { flex-direction: row; align-items: baseline; justify-content: flex-start; gap: 0; }
+.twin .ex { font-style: normal; font-size: 14px; font-weight: 800; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 3px 10px; }
