@@ -27,10 +27,14 @@
   (function () {
     const m = F.hot_mean / 9, days = Math.round(m * 14);
     set('hotM', m.toFixed(1)); set('calD', days); set('hotY', F.hot_mean.toFixed(1));
+    set('hotM2', m.toFixed(1)); set('booksM', (F.books / 10000).toFixed(1) + '만');
+    const sh = $('shelf'), dz = Math.round(F.dead2y / F.books * 10);
+    if (sh) sh.innerHTML = Array.from({ length: 10 }, (_, k) => `<i class="${k < 10 - dz ? 'on' : ''}"></i>`).join('');
     const cal = $('cal');
-    if (cal) cal.innerHTML = Array.from({ length: 30 }, (_, k) => `<i class="${k < days ? 'on' : ''}"></i>`).join('');
+    if (cal) cal.innerHTML = ['월','화','수','목','금','토','일'].map(d => `<b>${d}</b>`).join('') +
+      Array.from({ length: 30 }, (_, k) => `<i class="${k < days ? 'on' : ''}">${k + 1}</i>`).join('');
     const tr = $('tenRows');
-    if (tr) tr.innerHTML = [F.decay_cmp[0], F.decay_cmp[3]].map(r => {
+    if (tr) tr.innerHTML = F.decay_cmp.map(r => {
       const idle = Math.round(r.multi_idle * 10);
       return `<div class="tr10"><span class="yr">${r.age}년 차</span><span class="bk">` +
         Array.from({ length: 10 }, (_, k) => `<i class="${k < 10 - idle ? 'on' : ''}"></i>`).join('') +
@@ -206,7 +210,8 @@
     ['0:00–0:10', '도서관에서 찾는 책이 늘 "대출 중"이었던 경험, 있으시죠? 부산도서관 데이터로 그 이유와 해결 방법을 찾아봤습니다.'],
     ['0:10–0:22', '분석 대상은 부산도서관입니다. 정보나루 장서·대출 데이터를 두 시점으로 받아 최근 9개월 대출을 계산했고, 공공도서관 통계와 함께 쏠림 분석, 회귀분석, AI 예측을 했습니다.'],
     ['0:22–0:42', `부산도서관 책을 10권으로 줄여 보면, 최근 9개월 동안 빌려진 책은 1권뿐이고 9권은 한 번도 안 빌려졌습니다. 대출 100건 중 ${loan98}건은 상위 10% 책이 가져갔습니다.`],
-    ['0:42–1:30', `이 쏠림 때문에 인기 책은 늘 없습니다. 1권뿐인 인기 책은 한 달에 ${(F.hot_mean / 9).toFixed(1)}번 빌려져서, 가면 3번 중 2번은 대출 중입니다. 반대로 ${(F.dead2y / 10000).toFixed(0)}만 권은 2년 넘게 쉬고 있습니다. 그럼 많이 사면 될까요? 3권 이상 산 인기 신간도 4년 차엔 10권 중 ${Math.round(F.decay_cmp[3].multi_idle * 10)}권이 다시 노는 책이 됩니다. 미리 사려 해도 인기는 ${F.half_life.toFixed(1)}년이면 반으로 줄고, 공개 데이터는 누적값이라 지금 뜨는 책이 안 보입니다. 다른 도서관에서 빌려오는 상호대차도 전국 보통 도서관의 9분의 1입니다.`],
+    ['0:42–1:02', `이 쏠림 때문에 두 가지 문제가 생깁니다. 1권뿐인 인기 책은 한 달에 ${(F.hot_mean / 9).toFixed(1)}번 빌려져서, 가면 3번 중 2번은 대출 중입니다. 반대로 가진 책 2권 중 1권은 2년 넘게 한 번도 안 빌려졌습니다.`],
+    ['1:02–1:30', `그런데 지금 방식으로는 안 풀립니다. 많이 사면, 인기 신간도 4년 차엔 10권 중 ${Math.round(F.decay_cmp[3].multi_idle * 10)}권이 다시 노는 책이 됩니다. 미리 사려 해도 인기는 ${F.half_life.toFixed(1)}년이면 반으로 줄고, 공개 데이터는 누적값이라 지금 뜨는 책이 안 보입니다. 다른 도서관에서 빌려오는 상호대차도 전국 보통 도서관의 9분의 1입니다. 그래서 미리 알고, 함께 나누는 방법이 필요합니다.`],
     ['1:30–2:00', `그래서 AI로 수요를 미리 봤습니다. 작년 12월 데이터로 9개월 뒤를 예측했더니, 몰릴 거라 고른 300권은 실제로 평균 ${F.model.hot_pred_mean.toFixed(0)}번 가까이 빌려졌고, 안 빌려질 거라 고른 책은 ${pct(F.model.idle_precision, 1)}가 맞았습니다.`],
     ['2:00–2:55', `이 예측으로 도서관을 연결하고 책을 나눕니다. 부산 도서관 177곳은 이미 책이음으로 이어져 있습니다. 몰릴 책은 부산 전체 수요만큼만 종이책과 전자책으로 사고, 수요가 예측된 도서관으로 미리 보내고, 없는 곳은 책이음과 책바다로 이어 줍니다. 인기가 식으면 작은도서관으로 옮깁니다. 지금 쉬는 여분 복본만 ${(F.movable / 10000).toFixed(0)}만 권입니다.`],
     ['2:55–3:03', '따로 사는 도서관에서, 함께 나누는 도서관으로. 감사합니다.'],
