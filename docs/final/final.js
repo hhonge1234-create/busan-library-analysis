@@ -62,6 +62,34 @@
     $('booksSvg').innerHTML = h;
   })();
 
+  /* ---------- AI 장: 미니 그래프 3개 ---------- */
+  (function () {
+    const hot = F.model.hot_pred_mean, one = F.model.one_mean;
+    set('hotX', Math.round(hot / one));
+    const hv = $('vizHot');
+    if (hv) hv.innerHTML =
+      `<div class="mb"><span>AI가 고른 책</span><span class="tr"><span class="fl grow" style="width:100%"></span></span><b>${hot.toFixed(1)}회</b></div>` +
+      `<div class="mb"><span>보통 책</span><span class="tr"><span class="fl gray grow" style="width:${Math.max(one / hot * 100, 1.5)}%"></span></span><b>${one.toFixed(2)}회</b></div>`;
+    const lv = $('vizLife');
+    if (lv) {
+      const W = 300, H = 150, L = 30, B = 125, T = 15, hl = F.half_life, tmax = 4;
+      const x = t => L + (W - L - 10) * t / tmax, y = v => B - (B - T) * v / 100;
+      let d = ''; for (let k = 0; k <= 40; k++) { const t = tmax * k / 40; d += (k ? ' L' : 'M') + x(t) + ',' + y(100 * Math.pow(0.5, t / hl)); }
+      lv.innerHTML = `<svg viewBox="0 0 ${W} ${H}"><line x1="${L}" y1="${B}" x2="${W - 10}" y2="${B}" stroke="#cfd3e3"/>` +
+        `<path class="lifep" d="${d}" fill="none" stroke="#2b3990" stroke-width="5" stroke-linecap="round"/>` +
+        `<line x1="${x(hl)}" y1="${y(50)}" x2="${x(hl)}" y2="${B}" stroke="#e2474a" stroke-width="2" stroke-dasharray="4 4"/>` +
+        `<circle cx="${x(hl)}" cy="${y(50)}" r="7" fill="#e2474a"/><text x="${x(hl) + 12}" y="${y(50) - 8}" font-size="15" font-weight="800" fill="#e2474a">반토막</text>` +
+        `<text x="${L}" y="${B + 20}" font-size="13" fill="#9096ad">출간</text><text x="${W - 10}" y="${B + 20}" text-anchor="end" font-size="13" fill="#9096ad">4년</text></svg>`;
+    }
+    const iv = $('vizIdle');
+    if (iv) {
+      const r = 58, c = 2 * Math.PI * r, f = F.model.idle_precision;
+      iv.innerHTML = `<svg viewBox="0 0 160 160"><circle cx="80" cy="80" r="${r}" fill="none" stroke="#e9ecfb" stroke-width="22"/>` +
+        `<circle class="ring" cx="80" cy="80" r="${r}" fill="none" stroke="#2b3990" stroke-width="22" stroke-dasharray="${c * f} ${c}" data-len="${c * f}" transform="rotate(-90 80 80)"/>` +
+        `<text x="80" y="88" text-anchor="middle" font-size="24" font-weight="800" fill="#2b3990">적중</text></svg>`;
+    }
+  })();
+
   /* ---------- 문제 2: 부산도서관 vs 전국 ---------- */
   const P = F.peer;
   const mrow = (k, v, max, me, txt) =>
@@ -77,7 +105,7 @@
   /* ---------- 문제 3: 출간 후 연차별 권당 대출 ---------- */
   const maxPer = Math.max(...F.decay_cmp.map(r => r.multi_per));
   $('vbars').innerHTML = F.decay_cmp.map((r, i) =>
-    `<div class="vb"><span class="val">${r.multi_per.toFixed(2)}회</span><span class="col grow-v ${i >= 2 ? 'fade2' : (i === 1 ? 'fade' : '')}" style="height:${r.multi_per / maxPer * 250}px"></span><span class="yr">${r.age}년 차</span></div>`).join('');
+    `<div class="vb"><span class="val">${r.multi_per.toFixed(2)}회</span><span class="col grow-v ${i >= 2 ? 'fade2' : (i === 1 ? 'fade' : '')}" style="height:${r.multi_per / maxPer * 180}px"></span><span class="yr">${r.age}년 차</span></div>`).join('');
 
   /* ---------- 원인: 계단 막대 (오즈비 × 100) ---------- */
   const OR = Object.fromEntries(F.logit.rows.map(r => [r.var + '=' + r.level, r.or]));
@@ -138,6 +166,10 @@
         l.style.strokeDasharray = L; anime({ targets: l, strokeDashoffset: [L, 0], duration: 700, delay: 600 + k * 200, easing: 'easeOutQuad' }); });
       anime({ targets: slide.querySelectorAll('.dot'), opacity: [0, 1], delay: anime.stagger(12, { start: 200 }), duration: 300, easing: 'linear' });
       anime({ targets: slide.querySelectorAll('.node, .hub'), opacity: [0, 1], delay: anime.stagger(150, { start: 400 }), duration: 500, easing: 'linear' });
+    }
+    if (slide.dataset.anim === 'ai3') {
+      slide.querySelectorAll('.lifep').forEach(pth => { const L = pth.getTotalLength(); pth.style.strokeDasharray = L; anime({ targets: pth, strokeDashoffset: [L, 0], duration: 900, delay: 500, easing: 'easeOutCubic' }); });
+      slide.querySelectorAll('.ring').forEach(rg => { const L = +rg.dataset.len, C = 2 * Math.PI * 58; anime({ targets: rg, strokeDasharray: [`0 ${C}`, `${L} ${C}`], duration: 1000, delay: 500, easing: 'easeOutCubic' }); });
     }
     if (slide.querySelector('#booksSvg')) {
       anime({ targets: slide.querySelectorAll('.bk10'), opacity: [0, 1], translateY: [16, 0], delay: anime.stagger(50, { start: 150 }), duration: 400, easing: 'easeOutCubic' });

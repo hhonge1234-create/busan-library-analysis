@@ -7,7 +7,7 @@
 <meta name="description" content="부산도서관 장서·대출 데이터 분석: 대출 쏠림이 만드는 문제와 장서정책 제안, A/B 테스트 검증 계획 — 데이터리터러시의 이해 발표 (3분 30초)">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect x=%274%27 y=%276%27 width=%276%27 height=%2222%27 rx=%271%27 fill=%27%232b3990%27/%3E%3Crect x=%2712%27 y=%2710%27 width=%276%27 height=%2218%27 rx=%271%27 fill=%27%23cfd3e3%27/%3E%3Crect x=%2720%27 y=%274%27 width=%276%27 height=%2224%27 rx=%271%27 fill=%27%231a2260%27/%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
-<link rel="stylesheet" href="final.css?v=22">
+<link rel="stylesheet" href="final.css?v=24">
 </head>
 <body>
 <div class="progress"><div class="progress-bar" id="progress"></div></div>
@@ -69,34 +69,31 @@
 
 <!-- 3. 문제 -->
 <section class="slide" data-anim="default">
-  <div class="side"><div class="ch"><small>CHAPTER</small><b>02</b></div></div><span class="pno">문제</span>
+  <div class="side"><div class="ch"><small>CHAPTER</small><b>02</b></div></div>
   <div class="main">
     <div class="head rise"><h2>쏠림이 만드는 <em>세 가지 문제</em></h2></div>
-    <div class="probs2">
-      <div class="p-left">
-        <div class="prob2 rise">
-          <div class="ph"><small>문제 1 · 이용자</small><h3>인기 책은 늘 없다</h3></div>
-          <div class="pb2"><p class="pbig"><span id="hotN"></span><small>종</small></p>
-            <p class="pcap">1권뿐인데 9개월에 <b>12번 넘게</b> 빌려진 책<br>2주씩 빌려 주면 <b>절반 넘게 '대출 중'</b></p></div>
-        </div>
-        <div class="prob2 rise">
-          <div class="ph"><small>문제 2 · 도서관</small><h3>나머지 책은 쉰다</h3></div>
-          <div class="pb2"><p class="pbig"><span id="deadN"></span><small>권</small></p>
-            <p class="pcap">2년 넘게 한 번도 안 빌려진 책<br><b>들어오기만 하고 나가지 않는다</b></p></div>
-        </div>
+    <div class="pr3">
+      <div class="pc rise">
+        <svg class="pc-i" viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="#2b3990"/><rect x="30" y="24" width="40" height="52" rx="4" fill="#fff"/><rect x="22" y="58" width="56" height="18" rx="4" fill="#e2474a"/><text x="50" y="71" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">대출중</text></svg>
+        <p class="pc-n"><span id="hotN"></span><small>종</small></p>
+        <h3>인기 책은 <b>늘 없다</b></h3>
+        <p class="pc-s">1권뿐인데 9개월에 12번↑ 빌려짐</p>
       </div>
-      <div class="prob2 big rise">
-        <div class="ph"><small>문제 3 · 그럼 많이 사면?</small><h3>금방 식는다</h3></div>
-        <div class="pb2">
-          <p class="pbig">10권 중 <span id="idle4"></span><small>권</small></p>
-          <p class="pcap">3권 이상 산 인기 신간, <b>4년 차엔 10권 중 9권이 쉰다</b></p>
-          <div class="vbars big" id="vbars"></div>
-          <p class="vcap">권당 최근 9개월 대출 (출간 후 연차별)</p>
-        </div>
+      <div class="pc rise">
+        <svg class="pc-i" viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="#2b3990"/><rect x="22" y="30" width="10" height="38" fill="#fff" opacity=".5"/><rect x="35" y="26" width="10" height="42" fill="#fff" opacity=".5"/><rect x="48" y="32" width="10" height="36" fill="#fff" opacity=".5"/><rect x="61" y="28" width="10" height="40" fill="#fff" opacity=".5"/><rect x="18" y="68" width="64" height="5" fill="#fff"/><text x="50" y="88" text-anchor="middle" font-size="12" font-weight="800" fill="#fff">zZ</text></svg>
+        <p class="pc-n"><span id="deadN"></span><small>권</small></p>
+        <h3>나머지 책은 <b>쉰다</b></h3>
+        <p class="pc-s">2년 넘게 한 번도 안 빌려짐</p>
+      </div>
+      <div class="pc red rise">
+        <p class="pc-n">10권 중 <span id="idle4"></span><small>권</small></p>
+        <h3>많이 사도 <b>금방 식는다</b></h3>
+        <p class="pc-s">3권 이상 산 인기 신간, 4년 차에 쉬는 권수</p>
+        <div class="vbars mid" id="vbars"></div>
       </div>
     </div>
   </div>
-  <p class="src">문제 3: 출간 1년 안에 등록된 2021~2024년 출간 도서 중 같은 책 3권 이상, 권당 최근 9개월 대출</p>
+  <p class="src">문제 3 막대: 권당 최근 9개월 대출(출간 후 연차별) · 출간 1년 안에 등록된 2021~2024년 출간 도서 중 같은 책 3권 이상</p>
 </section>
 
 <!-- 4. 왜 어려웠나 -->
@@ -104,52 +101,53 @@
   <div class="side"><div class="ch"><small>CHAPTER</small><b>03</b></div></div>
   <div class="main">
     <div class="head rise"><h2>왜 지금까지 <em>해결하기 어려웠나</em></h2></div>
-    <div class="hards">
-      <div class="hard rise"><span class="h-no">1</span><div><h3>인기가 너무 짧다</h3>
-        <p class="h-big"><span id="halfLife2"></span><small>년</small></p>
-        <p>여러 권 산 인기 신간은 이 기간이면 이용이 반으로 줄어든다. 희망도서는 비치까지 <b>2~3주</b>, 들여오는 사이 인기가 식기 시작한다</p></div></div>
-      <div class="hard rise"><span class="h-no">2</span><div><h3>많이 사도 소용없다</h3>
-        <p class="h-big"><span id="or6"></span><small>/ 100</small></p>
-        <p>같은 책을 6권 이상 가지면 각 권이 빌려질 가능성 <span class="muted">(1권짜리 = 100, 회귀분석)</span>. 새로 사는 책은 매년 장서의 <b id="buyPct"></b>뿐이다</p></div></div>
-      <div class="hard rise"><span class="h-no">3</span><div><h3>도서관마다 따로 움직인다</h3>
-        <p class="h-big"><span id="illN"></span><small>권</small></p>
-        <p>부산도서관이 1년간 다른 도서관에 빌려준 책 <span class="muted">(전국 중앙값 <span id="illMed"></span>권)</span>. 같은 책을 도서관마다 <b>각자 사고, 각자 쌓는다</b></p></div></div>
-      <div class="hard rise"><span class="h-no">4</span><div><h3>지금 수요가 안 보인다</h3>
-        <p class="h-big">누적값</p>
-        <p>공개 대출 데이터는 '지금까지 몇 번'만 알려 준다. <b>지금 어디서 무엇이 몰리는지</b>는 두 시점을 비교·분석해야 보인다</p></div></div>
+    <div class="why4">
+      <div class="wt rise">
+        <svg class="wt-i" viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="#fde9e9"/><circle cx="50" cy="52" r="26" fill="none" stroke="#e2474a" stroke-width="7"/><path d="M50 36 V52 L61 60" fill="none" stroke="#e2474a" stroke-width="7" stroke-linecap="round"/></svg>
+        <h3>인기가 짧다</h3>
+        <p class="wt-n"><span id="halfLife2"></span><small>년</small></p>
+        <p class="wt-s">이면 이용이 반토막<br>들여오는 데 2~3주</p>
+      </div>
+      <div class="wt rise">
+        <svg class="wt-i" viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="#fde9e9"/><rect x="26" y="30" width="14" height="42" rx="2" fill="#e2474a"/><rect x="43" y="30" width="14" height="42" rx="2" fill="#e2474a" opacity=".7"/><rect x="60" y="30" width="14" height="42" rx="2" fill="#e2474a" opacity=".45"/></svg>
+        <h3>많이 사도 소용없다</h3>
+        <p class="wt-n"><span id="or6"></span><small>/100</small></p>
+        <p class="wt-s">6권 이상이면 각 권이<br>빌려질 가능성 (1권 = 100)</p>
+      </div>
+      <div class="wt rise">
+        <svg class="wt-i" viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="#fde9e9"/><rect x="18" y="40" width="22" height="30" rx="3" fill="#e2474a"/><rect x="60" y="40" width="22" height="30" rx="3" fill="#e2474a"/><path d="M42 55 H48 M52 55 H58" stroke="#e2474a" stroke-width="5" stroke-linecap="round"/><path d="M46 46 L54 64" stroke="#e2474a" stroke-width="4"/></svg>
+        <h3>도서관마다 따로</h3>
+        <p class="wt-n">1/9</p>
+        <p class="wt-s">상호대차 <span id="illN"></span>권<br>(전국 중앙값 <span id="illMed"></span>권)</p>
+      </div>
+      <div class="wt rise">
+        <svg class="wt-i" viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="#fde9e9"/><path d="M20 50 Q50 24 80 50 Q50 76 20 50 Z" fill="none" stroke="#e2474a" stroke-width="6"/><circle cx="50" cy="50" r="9" fill="#e2474a"/><path d="M26 74 L74 26" stroke="#e2474a" stroke-width="6" stroke-linecap="round"/></svg>
+        <h3>지금 수요가 안 보인다</h3>
+        <p class="wt-n">누적값</p>
+        <p class="wt-s">공개 데이터는<br>'지금까지 몇 번'뿐</p>
+      </div>
     </div>
   </div>
-  <p class="src">반감기: 복본 3권 이상 인기 신간의 권당 대출 감소 · 6권 이상: 로지스틱 회귀 오즈비 × 100 · 상호대차: 2025년 공공도서관 통계조사 · 희망도서: 부산도서관 이용안내</p>
+  <p class="src">반감기: 복본 3권 이상 인기 신간 · 7/100: 로지스틱 회귀 오즈비 × 100 · 상호대차: 2025년 공공도서관 통계조사 · 희망도서 비치 기간: 부산도서관 이용안내</p>
 </section>
 
 <!-- 5. AI가 돕는 방법 -->
-<section class="slide" data-anim="default">
+<section class="slide" data-anim="ai3">
   <div class="side"><div class="ch"><small>CHAPTER</small><b>04</b></div></div>
   <div class="main">
-    <div class="head rise"><h2><em>AI</em>가 수요를 미리 본다</h2><p>2025년 12월 데이터만으로 이후 9개월을 예측하고, 실제 결과와 비교해 검증했다</p></div>
-    <div class="aicards">
-      <div class="aic rise">
-        <div class="aic-top"><span class="no">1</span><div><h3>수요 예측</h3><p>다음 달 <b>몰릴 책</b>을 미리 찾는다</p></div></div>
-        <p class="aic-num"><span id="hotMean"></span><small>회</small></p>
-        <p class="aic-cap">AI가 고른 300권의 실제 9개월 평균 대출<br><span class="muted">보통 1권짜리 책은 <span id="oneMean"></span>회</span></p>
-        <p class="aic-out">→ <b>'몰릴 책' 목록</b></p>
-      </div>
-      <div class="aic rise">
-        <div class="aic-top"><span class="no">2</span><div><h3>수명 예측</h3><p>복본의 인기가 <b>식는 시점</b>을 계산한다</p></div></div>
-        <p class="aic-num"><span id="halfLife"></span><small>년</small></p>
-        <p class="aic-cap">여러 권 산 인기 신간의<br>이용이 반으로 줄어드는 시간</p>
-        <p class="aic-out">→ <b>'재배치' 목록</b></p>
-      </div>
-      <div class="aic rise">
-        <div class="aic-top"><span class="no">3</span><div><h3>미대출 예측</h3><p>앞으로도 <b>안 빌려질 책</b>을 골라낸다</p></div></div>
-        <p class="aic-num"><span id="idlePrec"></span></p>
-        <p class="aic-cap">AI가 고른 <span id="idlePred"></span>권 중<br>실제로 한 번도 안 빌려진 비율</p>
-        <p class="aic-out">→ <b>'점검' 목록</b></p>
-      </div>
+    <div class="head rise"><h2><em>AI</em>가 수요를 미리 본다</h2><p>2025년 12월 데이터로 9개월 뒤를 예측 → 실제 결과로 확인</p></div>
+    <div class="ai3">
+      <div class="a3 rise"><h3><span class="no">1</span>몰릴 책 찾기</h3>
+        <div class="a3-viz" id="vizHot"></div>
+        <p class="a3-n"><span id="hotX"></span><small>배</small></p><p class="a3-s">AI가 고른 책은 보통 책보다 이만큼 더 빌려졌다</p></div>
+      <div class="a3 rise"><h3><span class="no">2</span>인기 식는 시점</h3>
+        <div class="a3-viz" id="vizLife"></div>
+        <p class="a3-n"><span id="halfLife"></span><small>년</small></p><p class="a3-s">여러 권 산 인기 신간의 이용이 반으로 줄어드는 시간</p></div>
+      <div class="a3 rise"><h3><span class="no">3</span>안 빌려질 책 찾기</h3>
+        <div class="a3-viz" id="vizIdle"></div>
+        <p class="a3-n"><span id="idlePrec"></span></p><p class="a3-s">AI가 고른 <span id="idlePred"></span>권 중 실제로 안 빌려진 비율</p></div>
     </div>
-    <div class="cycle rise">
-      <span>매달 정보나루 데이터</span><i>→</i><span>AI 예측 · 목록</span><i>→</i><span class="hl">사서가 검토 · 결정</span><i>→</i><span>실행</span><i>→</i><span>다음 데이터로 효과 확인</span>
-    </div>
+    <p class="a3-foot rise">AI가 <b>목록</b>을 만들고 → <b>사서</b>가 결정한다</p>
   </div>
   <p class="src">머신러닝(그래디언트 부스팅) · 학습 <span id="trainN"></span>권 / 검증 <span id="testN"></span>권(같은 책은 한쪽에만) · 예측 오차: 단순 계산 <span id="maeN"></span>회 → AI <span id="maeM"></span>회</p>
 </section>
@@ -202,7 +200,7 @@
 </nav>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.2/anime.min.js"></script>
-<script src="data.js?v=22"></script>
-<script src="final.js?v=22"></script>
+<script src="data.js?v=24"></script>
+<script src="final.js?v=24"></script>
 </body>
 </html>

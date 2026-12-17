@@ -403,3 +403,45 @@ b { font-weight: 800; }
 .ovf-a { text-align: center; font-size: 48px; font-weight: 800; color: #b9bfd6; }
 
 .ovf { margin-top: 150px; }
+
+/* ===== 4장 문제 (큰 숫자 카드) ===== */
+.pr3 { display: grid; grid-template-columns: 1fr 1fr 1.3fr; gap: 24px; margin-top: 10px; }
+.pc { border: 1px solid var(--line); border-radius: 20px; padding: 30px 28px; text-align: center; display: flex; flex-direction: column; align-items: center; min-height: 520px; }
+.pc-i { width: 110px; height: 110px; margin-bottom: 18px; }
+.pc-n { font-size: 84px; font-weight: 800; color: var(--navy); letter-spacing: -.04em; line-height: 1; }
+.pc-n small { font-size: 34px; margin-left: 4px; }
+.pc h3 { font-size: 30px; font-weight: 800; margin-top: 18px; }
+.pc h3 b { color: var(--red); }
+.pc-s { font-size: 18px; color: var(--muted); margin-top: 10px; font-weight: 600; }
+.pc.red { border: 3px solid var(--red); }
+.pc.red .pc-n { color: var(--red); margin-top: 8px; }
+.vbars.mid { height: 250px; width: 100%; margin-top: auto; gap: 14px; }
+/* ===== 5장 왜 어려웠나 (아이콘 타일) ===== */
+.why4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin-top: 30px; }
+.wt { border: 1px solid var(--line); border-radius: 20px; padding: 30px 20px; text-align: center; min-height: 480px; display: flex; flex-direction: column; align-items: center; }
+.wt-i { width: 120px; height: 120px; }
+.wt h3 { font-size: 26px; font-weight: 800; margin-top: 20px; }
+.wt-n { font-size: 72px; font-weight: 800; color: var(--red); letter-spacing: -.04em; margin-top: 20px; line-height: 1; }
+.wt-n small { font-size: 28px; margin-left: 2px; }
+.wt-s { font-size: 18px; color: var(--ink-2); margin-top: 16px; line-height: 1.5; }
+/* ===== 6장 AI (미니 그래프) ===== */
+.ai3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 6px; }
+.a3 { border: 1px solid var(--line); border-radius: 20px; padding: 24px 26px; display: flex; flex-direction: column; align-items: center; text-align: center; min-height: 480px; }
+.a3 h3 { font-size: 26px; font-weight: 800; color: var(--navy); align-self: flex-start; display: flex; align-items: center; gap: 10px; }
+.a3 h3 .no { width: 36px; height: 36px; border-radius: 50%; background: var(--navy); color: #fff; font-size: 18px; display: inline-flex; align-items: center; justify-content: center; }
+.a3-viz { width: 100%; height: 170px; margin: 20px 0 10px; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 14px; }
+.a3-viz svg { height: 170px; width: auto; max-width: 100%; font-family: Pretendard, sans-serif; overflow: visible; }
+.mb { width: 100%; display: grid; grid-template-columns: 100px 1fr 74px; gap: 10px; align-items: center; font-size: 16px; font-weight: 700; color: var(--ink-2); text-align: left; }
+.mb .tr { height: 30px; background: var(--navy-xl); border-radius: 8px; overflow: hidden; }
+.mb .fl { display: block; height: 100%; background: var(--navy); border-radius: 8px; }
+.mb .fl.gray { background: var(--gray); }
+.mb b { font-size: 20px; color: var(--ink); text-align: right; }
+.a3-n { font-size: 80px; font-weight: 800; color: var(--navy); letter-spacing: -.04em; line-height: 1; margin-top: 6px; }
+.a3-n small { font-size: 32px; margin-left: 4px; }
+.a3-s { font-size: 17px; color: var(--ink-2); margin-top: 12px; line-height: 1.5; }
+.a3-foot { text-align: center; font-size: 26px; font-weight: 700; margin-top: 26px; color: var(--ink-2); }
+.a3-foot b { color: var(--navy); }
+
+.pc:not(.red) { justify-content: center; }
+.wt { justify-content: center; min-height: 520px; }
+.why4 { margin-top: 10px; }
