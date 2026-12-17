@@ -169,30 +169,36 @@
   }
   /* ---------- AI 연결 시나리오 ---------- */
   let scTimer = null;
-  const SP = { BL: [380, 356], A: [205, 222], B: [690, 222], C: [212, 452], D: [672, 452] };
-  const CAP = ["AI가 '이 책은 A·B 도서관에 몰린다'고 예측", '부산 전체 수요만큼만 사서 A·B로 미리 보낸다',
-    'C에서 찾으면 책이음으로 A의 책을 바로 연결', '인기가 식으면 작은도서관으로 옮겨 다시 읽힌다'];
+  const SP = { BL: [380, 356], A: [205, 222], B: [690, 222], B2: [690, 258], B3: [716, 240], C: [212, 452], D: [672, 452], D2: [698, 452] };
+  const CAP = ['AI가 도서관마다 필요한 권수와 예상 대출을 계산한다', '계산한 만큼 A에 1권, B에 2권 나눠 보낸다', 'B에 더 몰리면, AI가 A의 남는 책을 B로 연결한다', '인기가 식으면 복본을 작은도서관으로 재분배한다'];
   function mv(id, from, to, delay) {
-    anime({ targets: '#' + id, translateX: [SP[from][0], SP[to][0]], translateY: [SP[from][1] - 4, SP[to][1] - 4], duration: 1100, delay: delay || 0, easing: 'easeInOutCubic' });
+    anime({ targets: '#' + id, translateX: [from[0], to[0]], translateY: [from[1] - 4, to[1] - 4], duration: 1100, delay: delay || 0, easing: 'easeInOutCubic' });
+  }
+  function badge(id, txt, cls) {
+    const g = document.getElementById(id); if (!g) return;
+    g.querySelector('text').textContent = txt; g.classList.remove('req', 'cool'); if (cls) g.classList.add(cls);
   }
   function runScenario(slide) {
     clearTimeout(scTimer);
     const steps = slide.querySelectorAll('.sc-step'), op = (sel, v, d) => anime({ targets: sel, opacity: v, duration: 400, delay: d || 0, easing: 'linear' });
-    const pos = { mb1: 'BL', mb2: 'BL', mb3: 'BL' };
-    const place = () => Object.keys(pos).forEach((id, k) => anime.set('#' + id, { translateX: SP.BL[0] + (k - 1) * 26, translateY: SP.BL[1] - 4 + 0 }));
+    const BLk = k => [SP.BL[0] + (k - 1) * 26, SP.BL[1]];
     function step(k) {
       if (!slide.classList.contains('active')) return;
       steps.forEach((el, j) => el.classList.toggle('on', j === k));
       set('scCap', CAP[k]);
       if (k === 0) {
-        anime.set('.sc-bad', { opacity: 0 }); place(); anime.set('.mbk', { opacity: 1 });
+        anime.set('.sc-bad', { opacity: 0 }); badge('badA', '수요 1권'); badge('badB', '수요 2권');
+        ['mb1', 'mb2', 'mb3'].forEach((id, n) => anime.set('#' + id, { translateX: BLk(n)[0], translateY: BLk(n)[1] - 4, opacity: 1 }));
         anime({ targets: '.sc-hub circle', r: [42, 52, 42], duration: 900, easing: 'easeInOutSine' });
         anime({ targets: '#scnSvg .dl', strokeOpacity: [0.15, 0.9, 0.35], duration: 1200, easing: 'linear' });
         op('#badA, #badB', 1, 700);
       }
-      if (k === 1) { mv('mb1', 'BL', 'A'); mv('mb2', 'BL', 'B', 150); }
-      if (k === 2) { op('#badA', 0); op('#badC', 1); mv('mb1', 'A', 'C', 500); }
-      if (k === 3) { op('#badB, #badC', 0); op('#badCool', 1); mv('mb2', 'B', 'D', 400); anime({ targets: '#mb3', translateX: [SP.BL[0] + 26, SP.D[0] + 26], translateY: [SP.BL[1] - 4, SP.D[1] - 4], duration: 1100, delay: 700, easing: 'easeInOutCubic' }); }
+      if (k === 1) { mv('mb1', BLk(0), SP.A, 200); mv('mb2', BLk(1), SP.B, 350); mv('mb3', BLk(2), SP.B3, 500); }
+      if (k === 2) { badge('badB', '더 몰림'); badge('badA', '남는 책', 'cool'); mv('mb1', SP.A, SP.B2, 500); }
+      if (k === 3) {
+        op('#badA, #badB', 0); op('#badCool', 1);
+        mv('mb1', SP.B2, SP.C, 500); mv('mb2', SP.B, SP.D, 650); mv('mb3', SP.B3, SP.D2, 800);
+      }
       scTimer = setTimeout(() => step((k + 1) % 4), k === 3 ? 3600 : 3000);
     }
     scTimer = setTimeout(() => step(0), 700);

@@ -7,7 +7,7 @@
 <meta name="description" content="부산도서관 장서·대출 데이터 분석: 대출 쏠림이 만드는 문제와 장서정책 제안, A/B 테스트 검증 계획 — 데이터리터러시의 이해 발표 (3분 30초)">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect x=%274%27 y=%276%27 width=%276%27 height=%2222%27 rx=%271%27 fill=%27%232b3990%27/%3E%3Crect x=%2712%27 y=%2710%27 width=%276%27 height=%2218%27 rx=%271%27 fill=%27%23cfd3e3%27/%3E%3Crect x=%2720%27 y=%274%27 width=%276%27 height=%2224%27 rx=%271%27 fill=%27%231a2260%27/%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
-<link rel="stylesheet" href="final.css?v=42">
+<link rel="stylesheet" href="final.css?v=44">
 </head>
 <body>
 <div class="progress"><div class="progress-bar" id="progress"></div></div>
@@ -153,7 +153,7 @@
   <div class="side"><div class="ch"><small>CHAPTER</small><b>05</b></div></div>
   <div class="main">
     <div class="head rise"><h2>AI로 부산 도서관 177곳을 <em>하나의 서가</em>처럼</h2>
-      <p>인기 신간 한 권이 도서관 사이를 오가는 방법 <span class="muted">(시나리오 예시)</span></p></div>
+      <p>인기 신간이 도서관 사이를 오가는 방법 <span class="muted">(시나리오 예시)</span></p></div>
     <div class="scn">
       <div class="scn-l rise">
         <svg id="scnSvg" viewBox="0 0 760 520" aria-label="AI 예측으로 도서관 사이에 책을 나누는 시나리오">
@@ -182,10 +182,10 @@
         <p class="scn-lg"><i class="dl"></i>AI 예측 데이터 <i class="sl"></i>책이음 연결 <i class="bk"></i>인기 신간</p>
       </div>
       <div class="scn-r">
-        <div class="sc-step rise" data-k="0"><span class="s-no">1</span><div><h3>예측</h3><p>AI가 <b>몰릴 도서관</b>을 미리 찾는다</p><span class="s-ev">AI가 고른 책, 실제 평균 <b id="hotMean2"></b>회</span></div></div>
-        <div class="sc-step rise" data-k="1"><span class="s-no">2</span><div><h3>분배</h3><p><b>부산 전체 수요만큼만</b> 사서 몰릴 곳에 미리</p><span class="s-ev">빌려질지 예측 정확도 AUC <b id="aucM"></b></span></div></div>
-        <div class="sc-step rise" data-k="2"><span class="s-no">3</span><div><h3>연결</h3><p>없는 곳은 <b>책이음 · 책바다</b>로 바로</p><span class="s-ev">부산 177곳 책이음 연결 · 책바다 1건 1,700원</span></div></div>
-        <div class="sc-step rise" data-k="3"><span class="s-no">4</span><div><h3>재분배</h3><p>인기가 식으면(약 1년) <b>작은도서관</b>으로</p><span class="s-ev">지금 쉬는 여분 복본 <b id="movableN"></b>권</span></div></div>
+        <div class="sc-step rise" data-k="0"><span class="s-no">1</span><div><h3>예측</h3><p>대출 데이터와 이용자 수요로 <b>도서관별 필요량·예상 대출</b>을 계산</p><span class="s-ev">AI가 고른 책, 실제 평균 <b id="hotMean2"></b>회 · AUC <b id="aucM"></b></span></div></div>
+        <div class="sc-step rise" data-k="1"><span class="s-no">2</span><div><h3>분배</h3><p>계산한 만큼 <b>도서관마다 나눠</b> 보낸다</p></div></div>
+        <div class="sc-step rise" data-k="2"><span class="s-no">3</span><div><h3>연결</h3><p>더 몰리는 곳이 생기면 <b>도서관끼리 연결</b>해 남는 책이 없게</p><span class="s-ev">부산 177곳 책이음 연결 · 책바다</span></div></div>
+        <div class="sc-step rise" data-k="3"><span class="s-no">4</span><div><h3>재분배</h3><p>여러 권 사들인 복본은 <b>작은도서관</b>으로 옮겨 다시 읽힌다</p><span class="s-ev">지금 쉬는 여분 복본 <b id="movableN"></b>권</span></div></div>
       </div>
     </div>
     <div class="effects rise"><span>기다림 ↓</span><span>같은 책 중복 구입 ↓</span><span>쉬는 책 ↓</span><span class="hl">한 권이 여러 도서관에서 읽힌다</span></div>
@@ -212,7 +212,7 @@
 </nav>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.2/anime.min.js"></script>
-<script src="data.js?v=42"></script>
-<script src="final.js?v=42"></script>
+<script src="data.js?v=44"></script>
+<script src="final.js?v=44"></script>
 </body>
 </html>
