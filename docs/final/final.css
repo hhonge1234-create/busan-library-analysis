@@ -629,3 +629,5 @@ b { font-weight: 800; }
 
 .cover .label { left: 0; right: 0; margin: 0 auto; width: fit-content; transform: none; }
 .cover .dots { left: calc(50% - 380px); transform: none; }
+
+.ovf { grid-template-columns: 1fr 90px 1fr; max-width: 1000px; margin-left: auto; margin-right: auto; }
