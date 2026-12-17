@@ -7,7 +7,7 @@
 <meta name="description" content="부산도서관 장서·대출 데이터 분석: 대출 쏠림이 만드는 문제와 장서정책 제안, A/B 테스트 검증 계획 — 데이터리터러시의 이해 발표 (3분 30초)">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect x=%274%27 y=%276%27 width=%276%27 height=%2222%27 rx=%271%27 fill=%27%232b3990%27/%3E%3Crect x=%2712%27 y=%2710%27 width=%276%27 height=%2218%27 rx=%271%27 fill=%27%23cfd3e3%27/%3E%3Crect x=%2720%27 y=%274%27 width=%276%27 height=%2224%27 rx=%271%27 fill=%27%231a2260%27/%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
-<link rel="stylesheet" href="final.css?v=39">
+<link rel="stylesheet" href="final.css?v=41">
 </head>
 <body>
 <div class="progress"><div class="progress-bar" id="progress"></div></div>
@@ -32,30 +32,17 @@
   <div class="side"><div class="ch"><small>OVERVIEW</small><b class="ov-b">분석<br>개요</b></div></div>
   <div class="main">
     <div class="head rise"><h2>어느 도서관의 <em>어떤 데이터</em>인가</h2></div>
-    <div class="ov2">
-      <div class="ov2-l">
-        <div class="oc rise">
-          <svg class="oc-i" viewBox="0 0 120 120"><circle cx="60" cy="60" r="58" fill="#2b3990"/><path d="M30 52 L60 34 L90 52 Z" fill="#fff"/><rect x="36" y="56" width="8" height="28" fill="#fff"/><rect x="56" y="56" width="8" height="28" fill="#fff"/><rect x="76" y="56" width="8" height="28" fill="#fff"/><rect x="30" y="86" width="60" height="6" fill="#fff"/></svg>
-          <div><p class="oc-k">도서관</p><h3>부산도서관</h3><p class="oc-s">부산 대표도서관 · 사상구<br>장서 <b id="ovStock"></b>권 <span class="muted">(2025년)</span></p></div>
-        </div>
-        <div class="oc rise">
-          <svg class="oc-i" viewBox="0 0 120 120"><circle cx="60" cy="60" r="58" fill="#2b3990"/><rect x="34" y="30" width="52" height="60" rx="5" fill="#fff"/><rect x="42" y="42" width="36" height="5" fill="#2b3990"/><rect x="42" y="54" width="36" height="5" fill="#2b3990"/><rect x="42" y="66" width="24" height="5" fill="#2b3990"/></svg>
-          <div><p class="oc-k">데이터</p><h3>장서/대출 데이터</h3><p class="oc-s">도서관 정보나루 · <b id="ovBooks"></b>권<br>2025.12 · 2026.09 <b>두 번</b> 받음</p></div>
-        </div>
+    <div class="ov4">
+      <div class="o4 rise">
+        <div class="o4-t"><svg viewBox="0 0 120 120"><path d="M30 52 L60 34 L90 52 Z" fill="#fff"/><rect x="36" y="56" width="8" height="28" fill="#fff"/><rect x="56" y="56" width="8" height="28" fill="#fff"/><rect x="76" y="56" width="8" height="28" fill="#fff"/><rect x="30" y="86" width="60" height="6" fill="#fff"/></svg><span>도서관</span></div>
+        <div class="o4-b"><h3>부산도서관</h3>
+          <dl><dt>위치</dt><dd>부산 대표도서관 · 사상구</dd><dt>개관</dt><dd>2020년 11월</dd><dt>장서</dt><dd><b id="ovStock"></b>권 <small>(2025년 통계)</small></dd></dl></div>
       </div>
-      <div class="ov2-r rise">
-        <p class="dt-h">데이터 한 줄 = 책 한 권 <span>실제 데이터 일부</span></p>
-        <table class="dt">
-          <thead><tr><th>도서명</th><th>발행</th><th>등록일</th><th>대출건수<br><small>2025.12</small></th><th>대출건수<br><small>2026.09</small></th><th class="hl">최근<br>9개월</th></tr></thead>
-          <tbody>
-            <tr><td>웃소 11</td><td>2025</td><td>2025-06-28</td><td>12</td><td>29</td><td class="hl">+17</td></tr>
-            <tr><td>[큰글자도서] 불편한 편의점 2</td><td>2023</td><td>2023-06-07</td><td>47</td><td>52</td><td class="hl">+5</td></tr>
-            <tr><td>불편한 편의점</td><td>2024</td><td>2025-03-26</td><td>1</td><td>1</td><td class="hl z">0</td></tr>
-            <tr class="more"><td colspan="6">⋮ &nbsp;이런 줄이 61.8만 개</td></tr>
-          </tbody>
-        </table>
-        <div class="dt-f"><span>2026.09 누적 <b>29</b></span><i>−</i><span>2025.12 누적 <b>12</b></span><i>=</i><span class="r">최근 9개월 <b>17번</b></span></div>
-        <p class="dt-n">공개 데이터의 대출건수는 <b>누적값</b> → 두 번 받아 빼야 <b>'지금'</b> 빌려지는 책이 보인다</p>
+      <div class="o4-a rise"><span>→</span></div>
+      <div class="o4 rise">
+        <div class="o4-t"><svg viewBox="0 0 120 120"><rect x="34" y="30" width="52" height="60" rx="5" fill="#fff"/><rect x="42" y="42" width="36" height="5" fill="#2b3990"/><rect x="42" y="54" width="36" height="5" fill="#2b3990"/><rect x="42" y="66" width="24" height="5" fill="#2b3990"/></svg><span>데이터</span></div>
+        <div class="o4-b"><h3>대출 데이터 <span id="ovBooks"></span>권</h3>
+          <dl><dt>출처</dt><dd>도서관 정보나루</dd><dt>시점</dt><dd>2025.12 → 2026.09</dd><dt>함께 본 자료</dt><dd>공공도서관 통계조사</dd></dl></div>
       </div>
     </div>
   </div>
@@ -225,7 +212,7 @@
 </nav>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.2/anime.min.js"></script>
-<script src="data.js?v=39"></script>
-<script src="final.js?v=39"></script>
+<script src="data.js?v=41"></script>
+<script src="final.js?v=41"></script>
 </body>
 </html>

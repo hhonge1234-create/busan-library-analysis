@@ -668,3 +668,20 @@ b { font-weight: 800; }
 .dt-f { font-size: 20px; } .dt-f span { padding: 12px 20px; } .dt-f span b { font-size: 26px; }
 .dt-n { font-size: 19px; margin-top: 18px; }
 .oc h3 { font-size: 34px; } .oc-s { font-size: 19px; } .oc-i { width: 104px; height: 104px; } .oc { grid-template-columns: 104px 1fr; }
+
+/* ===== 분석 개요 v4 ===== */
+.ov4 { display: grid; grid-template-columns: 1fr 90px 1fr; align-items: center; margin-top: 16px; }
+.o4 { border: 1px solid var(--line); border-radius: 24px; overflow: hidden; box-shadow: 0 10px 30px rgba(27,31,59,.06); }
+.o4-t { background: var(--navy); height: 220px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; }
+.o4-t svg { width: 130px; height: 130px; }
+.o4-t span { color: #fff; font-size: 20px; font-weight: 800; letter-spacing: .1em; opacity: .85; }
+.o4-b { padding: 30px 40px 34px; }
+.o4-b h3 { font-size: 44px; font-weight: 800; color: var(--navy); letter-spacing: -.03em; text-align: center; }
+.o4-b dl { display: grid; grid-template-columns: 130px 1fr; margin-top: 22px; }
+.o4-b dt, .o4-b dd { padding: 14px 0; border-top: 1px solid var(--line); font-size: 21px; }
+.o4-b dt { color: var(--muted); font-weight: 800; }
+.o4-b dd { color: var(--ink); font-weight: 600; } .o4-b dd small { color: var(--muted); font-size: 16px; }
+.o4-a { display: flex; justify-content: center; }
+.o4-a span { width: 64px; height: 64px; border-radius: 50%; background: var(--navy-l); color: var(--navy); font-size: 34px; font-weight: 800; display: flex; align-items: center; justify-content: center; }
+
+.ov4 { margin-top: 34px; } .o4-t { height: 250px; } .o4-b dt, .o4-b dd { padding: 16px 0; }
