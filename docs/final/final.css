@@ -376,3 +376,18 @@ b { font-weight: 800; }
 .vbars.big .val { font-size: 22px; }
 .vbars.big .yr { font-size: 18px; }
 .vcap { text-align: center; font-size: 15px; color: var(--muted); margin-top: 8px; font-weight: 600; }
+
+/* ===== 분석 개요 ===== */
+.side .ch b.ov-b { font-size: 34px; line-height: 1.15; margin-top: 10px; }
+.ovw { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.ov { border: 1px solid var(--line); border-top: 6px solid var(--navy); border-radius: 18px; padding: 24px 26px; min-height: 420px; }
+.ov-k { display: inline-block; font-size: 15px; font-weight: 800; color: var(--navy); background: var(--navy-l); border-radius: 999px; padding: 4px 14px; }
+.ov h3 { font-size: 32px; font-weight: 800; margin: 14px 0 16px; letter-spacing: -.02em; }
+.ov ul { list-style: none; display: grid; gap: 14px; }
+.ov li { font-size: 20px; line-height: 1.45; color: var(--ink); padding-left: 16px; position: relative; }
+.ov li::before { content: ''; position: absolute; left: 0; top: 11px; width: 6px; height: 6px; border-radius: 50%; background: var(--navy); }
+.ov li .muted { font-size: 17px; }
+.ov-time { margin-top: 24px; display: flex; align-items: center; justify-content: center; gap: 16px; font-size: 20px; font-weight: 800; }
+.ov-time span { background: var(--navy); color: #fff; border-radius: 999px; padding: 10px 20px; }
+.ov-time i { font-style: normal; color: var(--navy); }
+.ov-time b { color: var(--navy); margin-left: 8px; }

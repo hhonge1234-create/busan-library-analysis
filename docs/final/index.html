@@ -7,7 +7,7 @@
 <meta name="description" content="부산도서관 장서·대출 데이터 분석: 대출 쏠림이 만드는 문제와 장서정책 제안, A/B 테스트 검증 계획 — 데이터리터러시의 이해 발표 (3분 30초)">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect x=%274%27 y=%276%27 width=%276%27 height=%2222%27 rx=%271%27 fill=%27%232b3990%27/%3E%3Crect x=%2712%27 y=%2710%27 width=%276%27 height=%2218%27 rx=%271%27 fill=%27%23cfd3e3%27/%3E%3Crect x=%2720%27 y=%274%27 width=%276%27 height=%2224%27 rx=%271%27 fill=%27%231a2260%27/%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
-<link rel="stylesheet" href="final.css?v=19">
+<link rel="stylesheet" href="final.css?v=20">
 </head>
 <body>
 <div class="progress"><div class="progress-bar" id="progress"></div></div>
@@ -25,6 +25,28 @@
     <path d="M0,96 C420,16 1100,16 1600,116" fill="none" stroke="#fff" stroke-width="2" opacity=".7"/>
   </svg>
   <p class="who">데이터리터러시의 이해 · 문헌정보학과 202406224 홍현아</p>
+</section>
+
+<!-- 1-1. 분석 개요 -->
+<section class="slide" data-anim="default">
+  <div class="side"><div class="ch"><small>OVERVIEW</small><b class="ov-b">분석<br>개요</b></div></div>
+  <div class="main">
+    <div class="head rise"><h2>어느 도서관의 <em>어떤 데이터</em>를, <em>어떻게</em> 분석했나</h2></div>
+    <div class="ovw">
+      <div class="ov rise"><span class="ov-k">도서관</span><h3>부산도서관</h3>
+        <ul><li>부산광역시 대표도서관 · 사상구</li><li>2020년 11월 개관</li><li>장서 <b id="ovStock"></b>권 <span class="muted">(2025년 통계)</span></li></ul></div>
+      <div class="ov rise"><span class="ov-k">데이터</span><h3>3가지 공개 자료</h3>
+        <ul><li><b>도서관 정보나루</b> 장서/대출 데이터<br><span class="muted">2025.12 · 2026.09 두 시점, <span id="ovBooks"></span>권</span></li>
+            <li><b>공공도서관 통계조사</b><br><span class="muted">2022 · 2023 · 2025년 실적 (문화체육관광부)</span></li>
+            <li><b>부산도서관 이용안내</b><br><span class="muted">책이음 · 책바다 · 희망도서</span></li></ul></div>
+      <div class="ov rise"><span class="ov-k">분석</span><h3>3단계 분석</h3>
+        <ul><li><b>① 쏠림 분석</b><br><span class="muted">두 시점 차이로 최근 9개월 대출 <span id="ovLoans"></span>건 계산</span></li>
+            <li><b>② 회귀분석</b><br><span class="muted">로지스틱 회귀 · 책 나이 · 복본 · 이용대상 등 <span id="ovLogitN"></span>권</span></li>
+            <li><b>③ AI 예측</b><br><span class="muted">그래디언트 부스팅 · 9개월 뒤 대출 예측, 실제 결과로 검증</span></li></ul></div>
+    </div>
+    <div class="ov-time rise"><span>2025.12 데이터</span><i>─── 9개월 ───▶</i><span>2026.09 데이터</span><b>같은 책의 대출 증가분 = 최근 대출</b></div>
+  </div>
+  <p class="src">도서관 정보나루(data4library.kr) · 국가도서관통계(문화체육관광부) · 부산도서관 홈페이지(library.busan.go.kr)</p>
 </section>
 
 <!-- 2. 쏠림 -->
@@ -169,12 +191,12 @@
   <p id="notesBody"></p>
 </div>
 <nav class="controls" aria-label="슬라이드 이동">
-  <button id="prev" aria-label="이전">‹</button><span id="counter">1 / 7</span><button id="next" aria-label="다음">›</button>
+  <button id="prev" aria-label="이전">‹</button><span id="counter">1 / 8</span><button id="next" aria-label="다음">›</button>
   <button id="notesBtn" aria-label="발표 대본">대본</button>
 </nav>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.2/anime.min.js"></script>
-<script src="data.js?v=19"></script>
-<script src="final.js?v=19"></script>
+<script src="data.js?v=20"></script>
+<script src="final.js?v=20"></script>
 </body>
 </html>
