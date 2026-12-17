@@ -391,3 +391,15 @@ b { font-weight: 800; }
 .ov-time span { background: var(--navy); color: #fff; border-radius: 999px; padding: 10px 20px; }
 .ov-time i { font-style: normal; color: var(--navy); }
 .ov-time b { color: var(--navy); margin-left: 8px; }
+
+/* 분석 개요: 아이콘 흐름 */
+.ovf { display: grid; grid-template-columns: 1fr 60px 1fr 60px 1fr; align-items: center; margin-top: 60px; }
+.ovf-c { text-align: center; }
+.ovf-i { width: 170px; height: 170px; display: block; margin: 0 auto 22px; }
+.ovf-k { font-size: 18px; font-weight: 800; color: var(--muted); letter-spacing: .06em; }
+.ovf-c h3 { font-size: 38px; font-weight: 800; color: var(--navy); margin-top: 6px; letter-spacing: -.02em; }
+.ovf-s { font-size: 20px; color: var(--ink-2); margin-top: 10px; }
+.ovf-s b { color: var(--ink); }
+.ovf-a { text-align: center; font-size: 48px; font-weight: 800; color: #b9bfd6; }
+
+.ovf { margin-top: 150px; }
