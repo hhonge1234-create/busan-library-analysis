@@ -7,7 +7,7 @@
 <meta name="description" content="부산도서관 장서·대출 데이터 분석: 대출 쏠림이 만드는 문제와 장서정책 제안, A/B 테스트 검증 계획 — 데이터리터러시의 이해 발표 (3분 30초)">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect x=%274%27 y=%276%27 width=%276%27 height=%2222%27 rx=%271%27 fill=%27%232b3990%27/%3E%3Crect x=%2712%27 y=%2710%27 width=%276%27 height=%2218%27 rx=%271%27 fill=%27%23cfd3e3%27/%3E%3Crect x=%2720%27 y=%274%27 width=%276%27 height=%2224%27 rx=%271%27 fill=%27%231a2260%27/%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
-<link rel="stylesheet" href="final.css?v=33">
+<link rel="stylesheet" href="final.css?v=35">
 </head>
 <body>
 <div class="progress"><div class="progress-bar" id="progress"></div></div>
@@ -16,10 +16,10 @@
 
 <!-- 1. 표지 -->
 <section class="slide cover" data-anim="cover">
-  <div class="label rise">부산도서관 장서·대출 데이터 분석 · 장서정책 제안</div>
-  <h1 class="rise"><span class="thin">대출은 왜 쏠릴까,</span><br>쏠림을 푸는 장서정책</h1>
+  <div class="label rise">부산도서관 데이터로 보는</div>
+  <h1 class="rise">왜 내가 찾는 책은<br>항상 <em>'대출 중'</em>일까?</h1>
   <div class="dots rise"></div>
-  <p class="q rise">가벼운 질문 하나 — 왜 내가 찾는 책은 항상 <b>'대출 중'</b>일까?</p>
+  <p class="q rise">쏠림을 푸는 <b>AI 도서관 연결</b> 제안</p>
   <svg class="wave" viewBox="0 0 1600 250" preserveAspectRatio="none" aria-hidden="true">
     <path d="M0,90 C420,10 1100,10 1600,110 L1600,250 L0,250 Z" fill="#2b3990"/>
     <path d="M0,96 C420,16 1100,16 1600,116" fill="none" stroke="#fff" stroke-width="2" opacity=".7"/>
@@ -109,10 +109,14 @@
         <p class="tc-s">3권 이상 산 인기 신간도<br><b>4년 차엔 10권 중 <span id="idle4"></span>권</b>이 쉰다</p>
       </div>
       <div class="tc rise">
-        <p class="tc-try">미리 사려면?</p><p class="tc-arr">↓</p>
-        <h3><b>수요가 안 보인다</b></h3>
-        <div class="tc-v"><p class="tc-n"><span id="halfLife2"></span><small>년</small></p><p class="tc-c">이면 인기가 절반</p></div>
-        <p class="tc-s">인기는 짧은데, 공개 데이터는<br><b>'지금까지 총 몇 번'</b>뿐이다</p>
+        <p class="tc-try">희망도서로 신청하면?</p><p class="tc-arr">↓</p>
+        <h3>들어올 땐 <b>한발 늦다</b></h3>
+        <div class="tc-v"><div class="tl">
+          <div class="tl-r"><span class="tl-k">인기</span><div class="tl-bar"><i class="grow"></i><em>약 1년이면 절반</em></div></div>
+          <div class="tl-r"><span class="tl-k">희망도서</span><div class="tl-flow"><span>신청</span>→<span>검토·구입</span>→<span>등록</span>→<span class="on">비치</span></div></div>
+          <p class="tl-n">신청 후 <b>2~3주</b> · 1인 <b>월 3권</b>까지</p>
+        </div></div>
+        <p class="tc-s">인기는 짧은데, 도서관은<br><b>신청이 들어온 뒤에야</b> 사기 시작한다</p>
       </div>
       <div class="tc rise">
         <p class="tc-try">다른 도서관에서 빌리면?</p><p class="tc-arr">↓</p>
@@ -124,7 +128,7 @@
         <p class="tc-s">다른 도서관에 빌려준 책(상호대차)이<br>전국 보통 도서관의 <b>9분의 1</b></p>
       </div>
     </div>
-    <div class="m-need rise"><span>그래서 필요한 것</span><p><b>미리 알고</b> <small>AI 예측</small> <i>+</i> <b>함께 나누기</b> <small>도서관 연결</small></p></div>
+    <div class="m-need rise"><span>그래서 필요한 것</span><p><b>AI로 도서관을 하나로 잇기</b> <small>미리 알고(예측) + 함께 나누기(연결)</small></p></div>
   </div>
   <p class="src">많이 사면·반감기: 출간 1년 안에 등록된 2021~2024년 출간 도서, 같은 책 3권 이상 · 상호대차: 2025년 공공도서관 통계조사(1년 제공 권수, 전국 중앙값)</p>
 </section>
@@ -133,7 +137,7 @@
 <section class="slide" data-anim="ai3">
   <div class="side"><div class="ch"><small>CHAPTER</small><b>04</b></div></div>
   <div class="main">
-    <div class="head rise"><h2><em>AI</em>가 수요를 미리 본다</h2><p>2025년 12월 데이터로 9개월 뒤를 예측 → 실제 결과로 확인</p></div>
+    <div class="head rise"><h2><em>AI</em>가 어디에 몰릴지 미리 본다</h2><p>도서관 연결의 출발점 · 2025년 12월 데이터로 9개월 뒤를 예측 → 실제 결과로 확인</p></div>
     <div class="ai3">
       <div class="a3 rise"><h3><span class="no">1</span>몰릴 책 찾기</h3>
         <div class="a3-viz" id="vizHot"></div>
@@ -150,28 +154,49 @@
   <p class="src">머신러닝(그래디언트 부스팅) · 학습 <span id="trainN"></span>권 / 검증 <span id="testN"></span>권(같은 책은 한쪽에만) · 예측 오차: 단순 계산 <span id="maeN"></span>회 → AI <span id="maeM"></span>회</p>
 </section>
 
-<!-- 6. 연결과 예측 분배 -->
-<section class="slide" data-anim="net">
+<!-- 6. AI 도서관 연결 -->
+<section class="slide" data-anim="scn">
   <div class="side"><div class="ch"><small>CHAPTER</small><b>05</b></div></div>
   <div class="main">
-    <div class="head rise"><h2>도서관을 <em>연결</em>하고, AI 예측으로 <em>나눈다</em></h2>
-      <p>부산 도서관 177곳(공공 58 + 작은도서관 119)은 이미 책이음 회원증 하나로 이어져 있다</p></div>
-    <div class="net">
-      <svg id="netSvg" viewBox="0 0 560 520" aria-label="AI 예측을 중심으로 연결된 부산 도서관"></svg>
-      <div class="steps">
-        <div class="step rise"><span class="s-no">1</span><div><h3>예측 구입</h3><p>몰릴 책은 <b>부산 전체 수요만큼만</b> 종이책 + 전자책으로 산다</p></div>
-          <span class="s-ev">AI 예측 300권 실제 <b id="hotMean2"></b>회</span></div>
-        <div class="step rise"><span class="s-no">2</span><div><h3>예측 분배</h3><p>수요가 예측된 <b>도서관으로 미리</b> 보낸다</p></div>
-          <span class="s-ev">빌려질지 예측 정확도 AUC <b id="aucM"></b></span></div>
-        <div class="step rise"><span class="s-no">3</span><div><h3>연결 대출</h3><p>없는 도서관은 <b>책이음 · 책바다</b>로 바로 이어 준다</p></div>
-          <span class="s-ev">책바다 1건 1,700원</span></div>
-        <div class="step rise"><span class="s-no">4</span><div><h3>다시 분배</h3><p>인기가 식으면 <b>작은도서관</b>(협력 82곳)으로 옮긴다</p></div>
-          <span class="s-ev">쉬는 여분 복본 <b id="movableN"></b>권</span></div>
+    <div class="head rise"><h2>AI로 부산 도서관 177곳을 <em>하나의 서가</em>처럼</h2>
+      <p>인기 신간 한 권이 도서관 사이를 오가는 방법 <span class="muted">(시나리오 예시)</span></p></div>
+    <div class="scn">
+      <div class="scn-l rise">
+        <svg id="scnSvg" viewBox="0 0 760 520" aria-label="AI 예측으로 도서관 사이에 책을 나누는 시나리오">
+          <g class="sc-links">
+            <line x1="380" y1="70" x2="380" y2="250" class="dl"/><line x1="380" y1="70" x2="140" y2="190" class="dl"/><line x1="380" y1="70" x2="620" y2="190" class="dl"/>
+            <line x1="380" y1="70" x2="150" y2="420" class="dl"/><line x1="380" y1="70" x2="610" y2="420" class="dl"/>
+            <line x1="380" y1="270" x2="140" y2="190" class="sl"/><line x1="380" y1="270" x2="620" y2="190" class="sl"/>
+            <line x1="380" y1="270" x2="150" y2="420" class="sl"/><line x1="380" y1="270" x2="610" y2="420" class="sl"/>
+            <line x1="140" y1="190" x2="150" y2="420" class="sl"/><line x1="620" y1="190" x2="610" y2="420" class="sl"/>
+          </g>
+          <g class="sc-hub"><circle cx="380" cy="70" r="42"/><text x="380" y="80" class="hub-t">AI</text></g>
+          <g class="sc-n main"><circle cx="380" cy="270" r="56"/><text x="380" y="266">부산</text><text x="380" y="290">도서관</text></g>
+          <g class="sc-n"><circle cx="140" cy="190" r="44"/><text x="140" y="186">공공</text><text x="140" y="206">도서관 A</text></g>
+          <g class="sc-n"><circle cx="620" cy="190" r="44"/><text x="620" y="186">공공</text><text x="620" y="206">도서관 B</text></g>
+          <g class="sc-n small"><circle cx="150" cy="420" r="40"/><text x="150" y="416">작은</text><text x="150" y="436">도서관 C</text></g>
+          <g class="sc-n small"><circle cx="610" cy="420" r="40"/><text x="610" y="416">작은</text><text x="610" y="436">도서관 D</text></g>
+          <g class="sc-bad" id="badA"><rect x="98" y="122" width="84" height="28" rx="14"/><text x="140" y="141">수요 ↑</text></g>
+          <g class="sc-bad" id="badB"><rect x="578" y="122" width="84" height="28" rx="14"/><text x="620" y="141">수요 ↑</text></g>
+          <g class="sc-bad req" id="badC"><rect x="96" y="356" width="108" height="28" rx="14"/><text x="150" y="375">대출 요청</text></g>
+          <g class="sc-bad cool" id="badCool"><rect x="300" y="352" width="160" height="28" rx="14"/><text x="380" y="371">약 1년 뒤 인기 ↓</text></g>
+          <g class="mbk" id="mb1"><rect x="-11" y="-15" width="22" height="30" rx="3"/><line x1="-5" y1="-15" x2="-5" y2="15"/></g>
+          <g class="mbk" id="mb2"><rect x="-11" y="-15" width="22" height="30" rx="3"/><line x1="-5" y1="-15" x2="-5" y2="15"/></g>
+          <g class="mbk" id="mb3"><rect x="-11" y="-15" width="22" height="30" rx="3"/><line x1="-5" y1="-15" x2="-5" y2="15"/></g>
+          <text x="380" y="505" class="sc-cap" id="scCap"></text>
+        </svg>
+        <p class="scn-lg"><i class="dl"></i>AI 예측 데이터 <i class="sl"></i>책이음 연결 <i class="bk"></i>인기 신간</p>
+      </div>
+      <div class="scn-r">
+        <div class="sc-step rise" data-k="0"><span class="s-no">1</span><div><h3>예측</h3><p>AI가 <b>몰릴 도서관</b>을 미리 찾는다</p><span class="s-ev">AI가 고른 책, 실제 평균 <b id="hotMean2"></b>회</span></div></div>
+        <div class="sc-step rise" data-k="1"><span class="s-no">2</span><div><h3>분배</h3><p><b>부산 전체 수요만큼만</b> 사서 몰릴 곳에 미리</p><span class="s-ev">빌려질지 예측 정확도 AUC <b id="aucM"></b></span></div></div>
+        <div class="sc-step rise" data-k="2"><span class="s-no">3</span><div><h3>연결</h3><p>없는 곳은 <b>책이음 · 책바다</b>로 바로</p><span class="s-ev">부산 177곳 책이음 연결 · 책바다 1건 1,700원</span></div></div>
+        <div class="sc-step rise" data-k="3"><span class="s-no">4</span><div><h3>재분배</h3><p>인기가 식으면(약 1년) <b>작은도서관</b>으로</p><span class="s-ev">지금 쉬는 여분 복본 <b id="movableN"></b>권</span></div></div>
       </div>
     </div>
     <div class="effects rise"><span>기다림 ↓</span><span>같은 책 중복 구입 ↓</span><span>쉬는 책 ↓</span><span class="hl">한 권이 여러 도서관에서 읽힌다</span></div>
   </div>
-  <p class="src">도서관 수: 부산도서관 책이음 안내(2025.12) · 작은도서관 협력: 2025년 공공도서관 통계조사 · 책바다 비용: 부산도서관 이용안내(본인 부담)</p>
+  <p class="src">도서관 수: 부산도서관 책이음 안내(2025.12, 공공 58 + 작은도서관 119) · 책바다 비용: 부산도서관 이용안내(본인 부담) · 그림은 이해를 돕기 위한 예시</p>
 </section>
 
 <!-- 7. 마무리 -->
@@ -180,7 +205,7 @@
   <div class="in">
     <small class="rise">VISION</small>
     <h2 class="rise">따로 사는 도서관에서,<br><em>함께 나누는</em> 도서관으로</h2>
-    <div class="kw rise"><span>AI로 예측하고</span><span>도서관을 잇고</span><span>함께 나눈다</span></div>
+    <div class="kw rise"><span>AI로 미리 알고</span><span>도서관을 하나로 잇고</span><span>함께 나눈다</span></div>
   </div>
   <p class="thx rise">감사합니다 · 데이터리터러시의 이해 · 홍현아</p>
 </section>
@@ -193,7 +218,7 @@
 </nav>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.2/anime.min.js"></script>
-<script src="data.js?v=33"></script>
-<script src="final.js?v=33"></script>
+<script src="data.js?v=35"></script>
+<script src="final.js?v=35"></script>
 </body>
 </html>

@@ -158,7 +158,7 @@
       const w = t.length * 17 + 40;
       h += `<g class="node"><rect x="${x - w / 2}" y="${y - 26}" width="${w}" height="52" rx="26" fill="${c}"/><text x="${x}" y="${y + 7}" text-anchor="middle" font-size="20" font-weight="800" fill="#fff">${t}</text></g>`;
     });
-    $('netSvg').innerHTML = h;
+    if ($('netSvg')) $('netSvg').innerHTML = h;
   })();
 
   /* ---------- 애니메이션 ---------- */
@@ -166,6 +166,36 @@
     const v = get(el.dataset.key) * (el.dataset.pct ? 100 : 1), dec = parseInt(el.dataset.dec || '0', 10), o = { v: 0 };
     el.textContent = (0).toFixed(dec);
     anime({ targets: o, v, duration: 1500, delay, easing: 'easeOutExpo', update: () => { el.textContent = dec ? o.v.toFixed(dec) : fmt(o.v); } });
+  }
+  /* ---------- AI 연결 시나리오 ---------- */
+  let scTimer = null;
+  const SP = { BL: [380, 356], A: [205, 222], B: [690, 222], C: [212, 452], D: [672, 452] };
+  const CAP = ["AI가 '이 책은 A·B 도서관에 몰린다'고 예측", '부산 전체 수요만큼만 사서 A·B로 미리 보낸다',
+    'C에서 찾으면 책이음으로 A의 책을 바로 연결', '인기가 식으면 작은도서관으로 옮겨 다시 읽힌다'];
+  function mv(id, from, to, delay) {
+    anime({ targets: '#' + id, translateX: [SP[from][0], SP[to][0]], translateY: [SP[from][1] - 4, SP[to][1] - 4], duration: 1100, delay: delay || 0, easing: 'easeInOutCubic' });
+  }
+  function runScenario(slide) {
+    clearTimeout(scTimer);
+    const steps = slide.querySelectorAll('.sc-step'), op = (sel, v, d) => anime({ targets: sel, opacity: v, duration: 400, delay: d || 0, easing: 'linear' });
+    const pos = { mb1: 'BL', mb2: 'BL', mb3: 'BL' };
+    const place = () => Object.keys(pos).forEach((id, k) => anime.set('#' + id, { translateX: SP.BL[0] + (k - 1) * 26, translateY: SP.BL[1] - 4 + 0 }));
+    function step(k) {
+      if (!slide.classList.contains('active')) return;
+      steps.forEach((el, j) => el.classList.toggle('on', j === k));
+      set('scCap', CAP[k]);
+      if (k === 0) {
+        anime.set('.sc-bad', { opacity: 0 }); place(); anime.set('.mbk', { opacity: 1 });
+        anime({ targets: '.sc-hub circle', r: [42, 52, 42], duration: 900, easing: 'easeInOutSine' });
+        anime({ targets: '#scnSvg .dl', strokeOpacity: [0.15, 0.9, 0.35], duration: 1200, easing: 'linear' });
+        op('#badA, #badB', 1, 700);
+      }
+      if (k === 1) { mv('mb1', 'BL', 'A'); mv('mb2', 'BL', 'B', 150); }
+      if (k === 2) { op('#badA', 0); op('#badC', 1); mv('mb1', 'A', 'C', 500); }
+      if (k === 3) { op('#badB, #badC', 0); op('#badCool', 1); mv('mb2', 'B', 'D', 400); anime({ targets: '#mb3', translateX: [SP.BL[0] + 26, SP.D[0] + 26], translateY: [SP.BL[1] - 4, SP.D[1] - 4], duration: 1100, delay: 700, easing: 'easeInOutCubic' }); }
+      scTimer = setTimeout(() => step((k + 1) % 4), k === 3 ? 3600 : 3000);
+    }
+    scTimer = setTimeout(() => step(0), 700);
   }
   function play(slide) {
     anime.remove(slide.querySelectorAll('*'));
@@ -189,6 +219,7 @@
       anime({ targets: slide.querySelectorAll('.dot'), opacity: [0, 1], delay: anime.stagger(12, { start: 200 }), duration: 300, easing: 'linear' });
       anime({ targets: slide.querySelectorAll('.node, .hub'), opacity: [0, 1], delay: anime.stagger(150, { start: 400 }), duration: 500, easing: 'linear' });
     }
+    if (slide.dataset.anim === 'scn') runScenario(slide);
     if (slide.dataset.anim === 'ai3') {
       slide.querySelectorAll('.lifep').forEach(pth => { const L = pth.getTotalLength(); pth.style.strokeDasharray = L; anime({ targets: pth, strokeDashoffset: [L, 0], duration: 900, delay: 500, easing: 'easeOutCubic' }); });
       slide.querySelectorAll('.ring').forEach(rg => { const L = +rg.dataset.len, C = 2 * Math.PI * 58; anime({ targets: rg, strokeDasharray: [`0 ${C}`, `${L} ${C}`], duration: 1000, delay: 500, easing: 'easeOutCubic' }); });
@@ -214,6 +245,7 @@
   function go(i) {
     i = Math.max(0, Math.min(slides.length - 1, i));
     if (i === cur) return;
+    clearTimeout(scTimer);
     if (cur >= 0) slides[cur].classList.remove('active');
     cur = i;
     slides[i].classList.add('active');
