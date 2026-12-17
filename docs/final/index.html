@@ -7,7 +7,7 @@
 <meta name="description" content="부산도서관 장서·대출 데이터 분석: 대출 쏠림이 만드는 문제와 장서정책 제안, A/B 테스트 검증 계획 — 데이터리터러시의 이해 발표 (3분 30초)">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect x=%274%27 y=%276%27 width=%276%27 height=%2222%27 rx=%271%27 fill=%27%232b3990%27/%3E%3Crect x=%2712%27 y=%2710%27 width=%276%27 height=%2218%27 rx=%271%27 fill=%27%23cfd3e3%27/%3E%3Crect x=%2720%27 y=%274%27 width=%276%27 height=%2224%27 rx=%271%27 fill=%27%231a2260%27/%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
-<link rel="stylesheet" href="final.css?v=26">
+<link rel="stylesheet" href="final.css?v=27">
 </head>
 <body>
 <div class="progress"><div class="progress-bar" id="progress"></div></div>
@@ -114,13 +114,13 @@
         </div>
       </div>
       <div class="wc rise">
-        <div class="wc-h"><span class="no">2</span><h3>같은 책을 많이 사면, <b>한 권 한 권은 논다</b></h3></div>
+        <div class="wc-h"><span class="no">2</span><h3>많이 사도, <b>인기가 식으면 안 빌려진다</b></h3></div>
         <div class="wc-b">
           <div class="wc-v">
-            <div class="cmp"><span>1권만 있을 때</span><i><em style="width:100%"></em></i><b>100</b></div>
-            <div class="cmp"><span>6권 이상일 때<br>한 권당</span><i><em class="r" id="or6bar"></em></i><b id="or6"></b></div>
+            <div class="cmp"><span>출간 1년 차</span><i><em style="width:100%"></em></i><b><span id="c1"></span>회</b></div>
+            <div class="cmp"><span>출간 4년 차</span><i><em class="r" id="c4bar"></em></i><b><span id="c4"></span>회</b></div>
           </div>
-          <p class="wc-t">빌려질 가능성을 비교하면, 6권 넘게 산 책의 한 권은<br>1권만 있는 책의 <b>100분의 7</b>. 많이 사면 결국 서가에서 쉽니다.</p>
+          <p class="wc-t">같은 책을 3권 이상 산 인기 신간도 시간이 지나면<br>한 권당 대출이 <b><span id="cRatio"></span>분의 1</b>로 줄어요. 남은 책들은 서가에서 쉽니다.</p>
         </div>
       </div>
       <div class="wc rise">
@@ -144,7 +144,7 @@
       </div>
     </div>
   </div>
-  <p class="src">반감기: 복본 3권 이상 인기 신간 · 100분의 7: 로지스틱 회귀 오즈비 · 상호대차: 2025년 공공도서관 통계조사(전국 중앙값) · 희망도서 비치 기간: 부산도서관 이용안내</p>
+  <p class="src">반감기: 복본 3권 이상 인기 신간 · 2번: 같은 책 3권 이상 인기 신간의 권당 최근 9개월 대출 · 상호대차: 2025년 공공도서관 통계조사(전국 중앙값) · 희망도서 비치 기간: 부산도서관 이용안내</p>
 </section>
 
 <!-- 5. AI가 돕는 방법 -->
@@ -216,7 +216,7 @@
 </nav>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.2/anime.min.js"></script>
-<script src="data.js?v=26"></script>
-<script src="final.js?v=26"></script>
+<script src="data.js?v=27"></script>
+<script src="final.js?v=27"></script>
 </body>
 </html>
